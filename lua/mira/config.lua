@@ -1,0 +1,79 @@
+local M = {}
+
+---@class Config
+---@field on_colors fun(colors: Palette)
+---@field on_highlights fun(highlights: Highlights, colors: Palette)
+local defaults = {
+	-- Theme comes in two styles `mira_dark` and `mira_light`,
+	-- `auto` will automatically set style based on background set with vim.o.background
+	style = "auto",
+
+	transparent = false, -- Transparent background (as supported by the terminal)
+	dim_inactive = false, -- "non-current" windows are dimmed
+	hide_inactive_statusline = false, -- Hide statuslines on inactive windows. Works with the standard **StatusLine**, **LuaLine** and **mini.statusline**
+
+	styles = {
+		-- Style to be applied to different syntax groups
+		-- Value is any valid attr-list value for `:help nvim_set_hl`
+		comments = { "italic" },
+		conditionals = { "italic" },
+		loops = {},
+		functions = {},
+		keywords = {},
+		strings = {},
+		variables = {},
+		numbers = {},
+		booleans = {},
+		properties = {},
+		types = {},
+		operators = {},
+		-- miscs = {}, -- Uncomment to turn off hard-coded styles
+	},
+
+	lsp_styles = {
+		virtual_text = {
+			errors = { "italic" },
+			hints = { "italic" },
+			warnings = { "italic" },
+			information = { "italic" },
+			ok = { "italic" },
+		},
+		underlines = {
+			errors = { "undercurl" },
+			hints = { "undercurl" },
+			warnings = { "undercurl" },
+			information = { "undercurl" },
+			ok = { "undercurl" },
+		},
+		inlay_hints = {
+			background = true,
+		},
+	},
+
+	--- You can override specific color groups to use other groups or a hex color
+	--- Function will be called with a Colorscheme table
+	--- Refer to `lua/mira_light.lua` or `lua/mira_dark.lua` for the Palette table
+	---@param palette Palette
+	on_colors = function(palette) end,
+
+	--- You can override specific highlights to use other groups or a hex color
+	--- Function will be called with a Highlights and Colorscheme table
+	--- Refer to `extras/lua/modus_operandi.lua` or `extras/lua/modus_vivendi.lua` for the Highlights and ColorScheme table
+	---@param highlights Highlights
+	---@param palette Palette
+	on_highlights = function(highlights, palette) end,
+}
+
+---@type Config
+M.options = {}
+local user_options = {}
+
+---@param options Config|nil
+function M.setup(options)
+	user_options = options or {}
+	M.options = vim.tbl_deep_extend("force", {}, defaults, user_options)
+end
+
+M.setup()
+
+return M
