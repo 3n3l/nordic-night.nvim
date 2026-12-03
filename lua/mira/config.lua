@@ -1,11 +1,13 @@
 local M = {}
 
 ---@class Config
+---@field style "auto"|"mira_light"|"mira_dark"
 ---@field on_colors fun(colors: Palette)
 ---@field on_highlights fun(highlights: Highlights, colors: Palette)
 local defaults = {
 	-- Theme comes in two styles `mira_dark` and `mira_light`,
 	-- `auto` will automatically set style based on background set with vim.o.background
+	-- style = "auto",
 	style = "auto",
 
 	transparent = false, -- Transparent background (as supported by the terminal)
@@ -50,6 +52,8 @@ local defaults = {
 		},
 	},
 
+	integrations = {},
+
 	--- You can override specific color groups to use other groups or a hex color
 	--- Function will be called with a Colorscheme table
 	--- Refer to `lua/mira_light.lua` or `lua/mira_dark.lua` for the Palette table
@@ -58,7 +62,7 @@ local defaults = {
 
 	--- You can override specific highlights to use other groups or a hex color
 	--- Function will be called with a Highlights and Colorscheme table
-	--- Refer to `extras/lua/modus_operandi.lua` or `extras/lua/modus_vivendi.lua` for the Highlights and ColorScheme table
+	--- Refer to `lua/mira_light.lua` or `lua/mira_dark.lua` for the Highlights and ColorScheme table
 	---@param highlights Highlights
 	---@param palette Palette
 	on_highlights = function(highlights, palette) end,

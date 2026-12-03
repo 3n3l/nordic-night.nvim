@@ -1,9 +1,7 @@
-local config = require("mira.config")
-local colors = require("mira.colors")
-local groups = require("mira.groups")
+local M = {}
 
 ---@param colorscheme Colorscheme
-local set_name_background = function(colorscheme)
+function M.set_color_scheme(colorscheme)
 	if vim.g.colors_name then
 		vim.cmd("hi clear")
 	end
@@ -15,7 +13,7 @@ local set_name_background = function(colorscheme)
 end
 
 ---@param colorscheme Colorscheme
-local set_terminal_colors = function(colorscheme)
+function M.set_terminal_colors(colorscheme)
 	-- Blacks
 	vim.g.terminal_color_0 = colorscheme.palette.overlay0
 	vim.g.terminal_color_8 = colorscheme.palette.overlay1
@@ -49,7 +47,7 @@ local set_terminal_colors = function(colorscheme)
 	vim.g.terminal_color_14 = colorscheme.palette.sky
 end
 
-local set_highlight_groups = function(highlights)
+function M.set_highlight_groups(highlights)
 	for hl, color in pairs(highlights) do
 		if color.style then
 			for _, style in ipairs(color.style) do
@@ -61,21 +59,15 @@ local set_highlight_groups = function(highlights)
 	end
 end
 
-local M = {}
+---@param style string
+---@param config Config
+function M.setup(style, config)
+	local colors = require("mira.colors").setup(style)
+	local groups = require("mira.groups").setup(config, colors.palette)
 
----@param style? "mira_dark"|"mira_light"
-function M.apply(style)
-	local resolved = style or config.options.style
-	local colorscheme = colors.load(resolved)
-	local highlights = groups.setup(config, colorscheme.palette)
-
-	set_name_background(colorscheme)
-	set_terminal_colors(colorscheme)
-	set_highlight_groups(highlights)
-end
-
-function M.setup(opts)
-	config.setup(opts)
+	M.set_color_scheme(colors)
+	M.set_terminal_colors(colors)
+	M.set_highlight_groups(groups)
 end
 
 return M
