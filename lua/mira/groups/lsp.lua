@@ -1,59 +1,61 @@
+local utils = require("mira.utils")
+
 M = {}
 
---- @param O Config
---- @param P Palette
-M.setup = function(O, P)
-	local virtual_text = O.lsp_styles.virtual_text
-	local underlines = O.lsp_styles.underlines
-	local inlay_hints = O.lsp_styles.inlay_hints
+--- @param config Config
+--- @param palette Palette
+M.setup = function(config, palette)
+	local virtual_text = config.lsp_styles.virtual_text
+	local underlines = config.lsp_styles.underlines
+	local inlay_hints = config.lsp_styles.inlay_hints
 
-	local error = P.red
-	local warning = P.yellow
-	local info = P.sky
-	local hint = P.teal
-	local ok = P.green
+	local error = palette.red
+	local warning = palette.yellow
+	local info = palette.sky
+	local hint = palette.teal
+	local ok = palette.green
 
 	local darkening_percentage = 0.095
 	local darken = function(fg, bg)
-		return U.blend(fg, bg, darkening_percentage)
+		return utils.blend(fg, bg, darkening_percentage)
 	end
 
 	return {
 		-- These groups are for the native LSP client. Some other LSP clients may
 		-- use these groups, or use their own. Consult your LSP client's
 		-- documentation.
-		LspReferenceText = { bg = P.surface1 }, -- used for highlighting "text" references
-		LspReferenceRead = { bg = P.surface1 }, -- used for highlighting "read" references
-		LspReferenceWrite = { bg = P.surface1 }, -- used for highlighting "write" references
+		LspReferenceText = { bg = palette.surface1 }, -- used for highlighting "text" references
+		LspReferenceRead = { bg = palette.surface1 }, -- used for highlighting "read" references
+		LspReferenceWrite = { bg = palette.surface1 }, -- used for highlighting "write" references
 		-- highlight diagnostics in numberline
 
-		DiagnosticVirtualTextError = { bg = O.transparent and P.none or darken(error, P.base), fg = error, style = virtual_text.errors }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
+		DiagnosticVirtualTextError = { bg = config.transparent and palette.none or darken(error, palette.base), fg = error, style = virtual_text.errors }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
 		DiagnosticVirtualTextWarn = {
-			bg = O.transparent and P.none or darken(warning, P.base),
+			bg = config.transparent and palette.none or darken(warning, palette.base),
 			fg = warning,
 			style = virtual_text.warnings,
 		}, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
 		DiagnosticVirtualTextInfo = {
-			bg = O.transparent and P.none or darken(info, P.base),
+			bg = config.transparent and palette.none or darken(info, palette.base),
 			fg = info,
 			style = virtual_text.information,
 		}, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
 		DiagnosticVirtualTextHint = {
-			bg = O.transparent and P.none or darken(hint, P.base),
+			bg = config.transparent and palette.none or darken(hint, palette.base),
 			fg = hint,
 			style = virtual_text.hints,
 		}, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
 		DiagnosticVirtualTextOk = {
-			bg = O.transparent and P.none or darken(hint, P.base),
+			bg = config.transparent and palette.none or darken(hint, palette.base),
 			fg = ok,
 			style = virtual_text.ok,
 		}, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
 
-		DiagnosticError = { bg = P.none, fg = error, style = virtual_text.errors }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
-		DiagnosticWarn = { bg = P.none, fg = warning, style = virtual_text.warnings }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
-		DiagnosticInfo = { bg = P.none, fg = info, style = virtual_text.information }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
-		DiagnosticHint = { bg = P.none, fg = hint, style = virtual_text.hints }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
-		DiagnosticOk = { bg = P.none, fg = ok, style = virtual_text.ok }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
+		DiagnosticError = { bg = palette.none, fg = error, style = virtual_text.errors }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
+		DiagnosticWarn = { bg = palette.none, fg = warning, style = virtual_text.warnings }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
+		DiagnosticInfo = { bg = palette.none, fg = info, style = virtual_text.information }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
+		DiagnosticHint = { bg = palette.none, fg = hint, style = virtual_text.hints }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
+		DiagnosticOk = { bg = palette.none, fg = ok, style = virtual_text.ok }, -- Used as the mantle highlight group. Other Diagnostic highlights link to this by default
 
 		DiagnosticUnderlineError = { style = underlines.errors, sp = error }, -- Used to underline "Error" diagnostics
 		DiagnosticUnderlineWarn = { style = underlines.warnings, sp = warning }, -- Used to underline "Warn" diagnostics
@@ -77,7 +79,7 @@ M.setup = function(O, P)
 		LspDiagnosticsDefaultWarning = { fg = warning }, -- Used as the mantle highlight group. Other LspDiagnostic highlights link to this by default (except Underline)
 		LspDiagnosticsDefaultInformation = { fg = info }, -- Used as the mantle highlight group. Other LspDiagnostic highlights link to this by default (except Underline)
 		LspDiagnosticsDefaultHint = { fg = hint }, -- Used as the mantle highlight group. Other LspDiagnostic highlights link to this by default (except Underline)
-		LspSignatureActiveParameter = { bg = P.surface0, style = { "bold" } },
+		LspSignatureActiveParameter = { bg = palette.surface0, style = { "bold" } },
 		-- LspDiagnosticsFloatingError         = { }, -- Used to color "Error" diagnostic messages in diagnostics float
 		-- LspDiagnosticsFloatingWarning       = { }, -- Used to color "Warning" diagnostic messages in diagnostics float
 		-- LspDiagnosticsFloatingInformation   = { }, -- Used to color "Information" diagnostic messages in diagnostics float
@@ -95,13 +97,13 @@ M.setup = function(O, P)
 		LspDiagnosticsUnderlineWarning = { style = underlines.warnings, sp = warning }, -- Used to underline "Warning" diagnostics
 		LspDiagnosticsUnderlineInformation = { style = underlines.information, sp = info }, -- Used to underline "Information" diagnostics
 		LspDiagnosticsUnderlineHint = { style = underlines.hints, sp = hint }, -- Used to underline "Hint" diagnostics
-		LspCodeLens = { fg = P.overlay0 }, -- virtual text of the codelens
+		LspCodeLens = { fg = palette.overlay0 }, -- virtual text of the codelens
 		LspCodeLensSeparator = { link = "LspCodeLens" }, -- virtual text of the codelens separators
 		LspInlayHint = {
 			-- fg of `Comment`
-			fg = P.overlay0,
+			fg = palette.overlay0,
 			-- bg of `CursorLine`
-			bg = (O.transparent or not inlay_hints.background) and P.none or U.blend(P.surface0, P.base, 0.7),
+			bg = (config.transparent or not inlay_hints.background) and palette.none or utils.blend(palette.surface0, palette.base, 0.7),
 		}, -- virtual text of the inlay hints
 		LspInfoBorder = { link = "FloatBorder" }, -- LspInfo border
 	}

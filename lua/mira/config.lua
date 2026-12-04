@@ -7,7 +7,6 @@ local M = {}
 local defaults = {
 	-- Theme comes in two styles `mira_dark` and `mira_light`,
 	-- `auto` will automatically set style based on background set with vim.o.background
-	-- style = "auto",
 	style = "auto",
 
 	transparent = false, -- Transparent background (as supported by the terminal)
@@ -76,6 +75,11 @@ local user_options = {}
 function M.setup(options)
 	user_options = options or {}
 	M.options = vim.tbl_deep_extend("force", {}, defaults, user_options)
+end
+
+---@param opts? Config
+function M.extend(opts)
+	return opts and vim.tbl_deep_extend("force", {}, M.options, opts) or M.options
 end
 
 M.setup()

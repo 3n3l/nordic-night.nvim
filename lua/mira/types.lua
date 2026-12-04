@@ -7,11 +7,6 @@
 
 ---@alias Highlights table<string,Highlight>
 
----@class Colorscheme
----@field name string
----@field type string
----@field palette Palette
-
 ---@class Palette
 -- ---@field surface_0 string
 -- ---@field surface_1 string

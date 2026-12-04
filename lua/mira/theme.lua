@@ -1,50 +1,48 @@
 local M = {}
 
----@param colorscheme Colorscheme
-function M.set_color_scheme(colorscheme)
+---@param config Config
+function M.set_color_scheme(config)
 	if vim.g.colors_name then
 		vim.cmd("hi clear")
 	end
+
 	vim.o.termguicolors = true
-	if vim.o.background ~= colorscheme.type then
-		vim.o.background = colorscheme.type
-	end
-	vim.g.colors_name = colorscheme.name
+	vim.g.colors_name = config.style
 end
 
----@param colorscheme Colorscheme
-function M.set_terminal_colors(colorscheme)
+---@param palette Palette
+function M.set_terminal_colors(palette)
 	-- Blacks
-	vim.g.terminal_color_0 = colorscheme.palette.overlay0
-	vim.g.terminal_color_8 = colorscheme.palette.overlay1
+	vim.g.terminal_color_0 = palette.overlay0
+	vim.g.terminal_color_8 = palette.overlay1
 
 	-- Whites
-	vim.g.terminal_color_7 = colorscheme.palette.text
-	vim.g.terminal_color_15 = colorscheme.palette.text
+	vim.g.terminal_color_7 = palette.text
+	vim.g.terminal_color_15 = palette.text
 
 	-- Reds
-	vim.g.terminal_color_1 = colorscheme.palette.red
-	vim.g.terminal_color_9 = colorscheme.palette.red
+	vim.g.terminal_color_1 = palette.red
+	vim.g.terminal_color_9 = palette.red
 
 	-- Greens
-	vim.g.terminal_color_2 = colorscheme.palette.green
-	vim.g.terminal_color_10 = colorscheme.palette.green
+	vim.g.terminal_color_2 = palette.green
+	vim.g.terminal_color_10 = palette.green
 
 	-- Yellows
-	vim.g.terminal_color_3 = colorscheme.palette.yellow
-	vim.g.terminal_color_11 = colorscheme.palette.yellow
+	vim.g.terminal_color_3 = palette.yellow
+	vim.g.terminal_color_11 = palette.yellow
 
 	-- Blues
-	vim.g.terminal_color_4 = colorscheme.palette.blue
-	vim.g.terminal_color_12 = colorscheme.palette.blue
+	vim.g.terminal_color_4 = palette.blue
+	vim.g.terminal_color_12 = palette.blue
 
 	-- Magentas
-	vim.g.terminal_color_5 = colorscheme.palette.pink
-	vim.g.terminal_color_13 = colorscheme.palette.pink
+	vim.g.terminal_color_5 = palette.pink
+	vim.g.terminal_color_13 = palette.pink
 
 	-- Cyans
-	vim.g.terminal_color_6 = colorscheme.palette.sky
-	vim.g.terminal_color_14 = colorscheme.palette.sky
+	vim.g.terminal_color_6 = palette.sky
+	vim.g.terminal_color_14 = palette.sky
 end
 
 function M.set_highlight_groups(highlights)
@@ -59,15 +57,15 @@ function M.set_highlight_groups(highlights)
 	end
 end
 
----@param style string
----@param config Config
-function M.setup(style, config)
-	local colors = require("mira.colors").setup(config, style)
-	local groups = require("mira.groups").setup(config, colors.palette)
+---@param opts Config
+function M.setup(opts)
+	local config = require("mira.config").extend(opts)
+	local colors = require("mira.colors").setup(config)
+	local groups = require("mira.groups").setup(config, colors)
 
-	M.set_color_scheme(colors)
-	M.set_terminal_colors(colors)
+	M.set_color_scheme(config)
 	M.set_highlight_groups(groups)
+	M.set_terminal_colors(colors)
 end
 
 return M
