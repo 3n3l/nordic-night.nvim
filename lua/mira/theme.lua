@@ -62,7 +62,7 @@ end
 ---@param style string
 ---@param config Config
 function M.setup(style, config)
-	local colors = require("mira.colors").setup(style)
+	local colors = require("mira.colors").setup(config, style)
 	local groups = require("mira.groups").setup(config, colors.palette)
 
 	M.set_color_scheme(colors)
