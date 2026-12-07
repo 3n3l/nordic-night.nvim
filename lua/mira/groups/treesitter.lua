@@ -11,7 +11,7 @@ M.setup = function(config, palette)
 
 		["@constant"] = { link = "Constant" }, -- For constants
 		["@constant.builtin"] = { fg = palette.peach, style = config.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
-		["@constant.macro"] = { link = "Macro" }, -- For constants that are defined by macros: NULL in C.
+		["@constant.macro"] = { link = "Macro" }, -- For constants that are defined by macros: NULL in palette.
 
 		["@module"] = { fg = palette.yellow, style = config.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
 		["@label"] = { link = "Label" }, -- For labels: label: in C and :label: in Lua.
@@ -52,7 +52,7 @@ M.setup = function(config, palette)
 		["@function.method.call"] = { link = "Function" }, -- For method calls.
 
 		["@constructor"] = { fg = palette.yellow }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
-		["@operator"] = { link = "Operator" }, -- For any operator: +, but also -> and * in C.
+		["@operator"] = { link = "Operator" }, -- For any operator: +, but also -> and * in palette.
 
 		-- Keywords
 		["@keyword"] = { link = "Keyword" }, -- For keywords that don't fall in previous categories.

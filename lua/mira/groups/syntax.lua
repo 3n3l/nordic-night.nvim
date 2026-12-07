@@ -52,12 +52,12 @@ M.setup = function(config, palette)
 		qfFileName = { fg = palette.blue },
 		htmlH1 = { fg = palette.pink, style = { "bold" } },
 		htmlH2 = { fg = palette.blue, style = { "bold" } },
-		-- mkdHeading = { fg = C.peach, style = { "bold" } },
-		-- mkdCode = { bg = C.terminal_black, fg = C.text },
+		-- mkdHeading = { fg = palette.peach, style = { "bold" } },
+		-- mkdCode = { bg = palette.terminal_black, fg = palette.text },
 		mkdCodeDelimiter = { bg = palette.base, fg = palette.text },
 		mkdCodeStart = { fg = palette.flamingo, style = { "bold" } },
 		mkdCodeEnd = { fg = palette.flamingo, style = { "bold" } },
-		-- mkdLink = { fg = C.blue, style = { "underline" } },
+		-- mkdLink = { fg = palette.blue, style = { "underline" } },
 
 		-- debugging
 		debugPC = { bg = config.transparent and palette.none or palette.crust }, -- used for highlighting the current line in terminal-debug

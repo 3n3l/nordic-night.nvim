@@ -1,0 +1,73 @@
+local M = {}
+
+M.url = "https://github.com/Bekaboo/dropbar.nvim"
+
+---@param config Config
+---@param palette Palette
+function M.get(config, palette)
+	local color = config.integrations.dropbar.color_mode
+	return {
+		DropBarMenuHoverEntry = { link = "Visual" },
+		DropBarMenuHoverIcon = { reverse = true },
+		DropBarMenuHoverSymbol = { bold = true },
+		DropBarIconUISeparator = { fg = palette.overlay1 },
+		DropBarKindArray = color and { link = "DropBarIconKindArray" } or { fg = palette.text },
+		DropBarKindBoolean = color and { link = "DropBarIconKindBoolean" } or { fg = palette.text },
+		DropBarKindBreakStatement = color and { link = "DropBarIconKindBreakStatement" } or { fg = palette.text },
+		DropBarKindCall = color and { link = "DropBarIconKindCall" } or { fg = palette.text },
+		DropBarKindCaseStatement = color and { link = "DropBarIconKindCaseStatement" } or { fg = palette.text },
+		DropBarKindClass = color and { link = "DropBarIconKindClass" } or { fg = palette.text },
+		DropBarKindConstant = color and { link = "DropBarIconKindConstant" } or { fg = palette.text },
+		DropBarKindConstructor = color and { link = "DropBarIconKindConstructor" } or { fg = palette.text },
+		DropBarKindContinueStatement = color and { link = "DropBarIconKindContinueStatement" } or { fg = palette.text },
+		DropBarKindDeclaration = color and { link = "DropBarIconKindDeclaration" } or { fg = palette.text },
+		DropBarKindDelete = color and { link = "DropBarIconKindDelete" } or { fg = palette.text },
+		DropBarKindDoStatement = color and { link = "DropBarIconKindDoStatement" } or { fg = palette.text },
+		DropBarKindElseStatement = color and { link = "DropBarIconKindElseStatement" } or { fg = palette.text },
+		DropBarKindEnum = color and { link = "DropBarIconKindEnum" } or { fg = palette.text },
+		DropBarKindEnumMember = color and { link = "DropBarIconKindEnumMember" } or { fg = palette.text },
+		DropBarKindEvent = color and { link = "DropBarIconKindEvent" } or { fg = palette.text },
+		DropBarKindField = color and { link = "DropBarIconKindField" } or { fg = palette.text },
+		DropBarKindFile = color and { link = "DropBarIconKindFile" } or { fg = palette.text },
+		DropBarKindFolder = color and { link = "DropBarIconKindFolder" } or { fg = palette.text },
+		DropBarKindForStatement = color and { link = "DropBarIconKindForStatement" } or { fg = palette.text },
+		DropBarKindFunction = color and { link = "DropBarIconKindFunction" } or { fg = palette.text },
+		DropBarKindIdentifier = color and { link = "DropBarIconKindIdentifier" } or { fg = palette.text },
+		DropBarKindIfStatement = color and { link = "DropBarIconKindIfStatement" } or { fg = palette.text },
+		DropBarKindInterface = color and { link = "DropBarIconKindInterface" } or { fg = palette.text },
+		DropBarKindKeyword = color and { link = "DropBarIconKindKeyword" } or { fg = palette.text },
+		DropBarKindList = color and { link = "DropBarIconKindList" } or { fg = palette.text },
+		DropBarKindMacro = color and { link = "DropBarIconKindMacro" } or { fg = palette.text },
+		DropBarKindMarkdownH1 = color and { link = "DropBarIconKindMarkdownH1" } or { fg = palette.text },
+		DropBarKindMarkdownH2 = color and { link = "DropBarIconKindMarkdownH2" } or { fg = palette.text },
+		DropBarKindMarkdownH3 = color and { link = "DropBarIconKindMarkdownH3" } or { fg = palette.text },
+		DropBarKindMarkdownH4 = color and { link = "DropBarIconKindMarkdownH4" } or { fg = palette.text },
+		DropBarKindMarkdownH5 = color and { link = "DropBarIconKindMarkdownH5" } or { fg = palette.text },
+		DropBarKindMarkdownH6 = color and { link = "DropBarIconKindMarkdownH6" } or { fg = palette.text },
+		DropBarKindMethod = color and { link = "DropBarIconKindMethod" } or { fg = palette.text },
+		DropBarKindModule = color and { link = "DropBarIconKindModule" } or { fg = palette.text },
+		DropBarKindNamespace = color and { link = "DropBarIconKindNamespace" } or { fg = palette.text },
+		DropBarKindNull = color and { link = "DropBarIconKindNull" } or { fg = palette.text },
+		DropBarKindNumber = color and { link = "DropBarIconKindNumber" } or { fg = palette.text },
+		DropBarKindObject = color and { link = "DropBarIconKindObject" } or { fg = palette.text },
+		DropBarKindOperator = color and { link = "DropBarIconKindOperator" } or { fg = palette.text },
+		DropBarKindPackage = color and { link = "DropBarIconKindPackage" } or { fg = palette.text },
+		DropBarKindProperty = color and { link = "DropBarIconKindProperty" } or { fg = palette.text },
+		DropBarKindReference = color and { link = "DropBarIconKindReference" } or { fg = palette.text },
+		DropBarKindRepeat = color and { link = "DropBarIconKindRepeat" } or { fg = palette.text },
+		DropBarKindScope = color and { link = "DropBarIconKindScope" } or { fg = palette.text },
+		DropBarKindSpecifier = color and { link = "DropBarIconKindSpecifier" } or { fg = palette.text },
+		DropBarKindStatement = color and { link = "DropBarIconKindStatement" } or { fg = palette.text },
+		DropBarKindString = color and { link = "DropBarIconKindString" } or { fg = palette.text },
+		DropBarKindStruct = color and { link = "DropBarIconKindStruct" } or { fg = palette.text },
+		DropBarKindSwitchStatement = color and { link = "DropBarIconKindSwitchStatement" } or { fg = palette.text },
+		DropBarKindType = color and { link = "DropBarIconKindType" } or { fg = palette.text },
+		DropBarKindTypeParameter = color and { link = "DropBarIconKindTypeParameter" } or { fg = palette.text },
+		DropBarKindUnit = color and { link = "DropBarIconKindUnit" } or { fg = palette.text },
+		DropBarKindValue = color and { link = "DropBarIconKindValue" } or { fg = palette.text },
+		DropBarKindVariable = color and { link = "DropBarIconKindVariable" } or { fg = palette.text },
+		DropBarKindWhileStatement = color and { link = "DropBarIconKindWhileStatement" } or { fg = palette.text },
+	}
+end
+
+return M
