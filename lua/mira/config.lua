@@ -1,13 +1,14 @@
 local M = {}
 
 ---@class Config
----@field style "auto"|"mira_light"|"mira_dark"
----@field on_colors fun(colors: Palette)
----@field on_highlights fun(highlights: Highlights, colors: Palette)
+---@field style? string
 local defaults = {
-	-- Theme comes in two styles `mira_dark` and `mira_light`,
-	-- `auto` will automatically set style based on background set with vim.o.background
-	style = "auto",
+	-- this theme comes in two styles `mira_dark` and `mira_light`,
+	-- which will automatically be set based with `set background = light|dark`.
+	background = {
+		light = "mira_light",
+		dark = "mira_dark"
+	},
 
 	transparent = false, -- Transparent background (as supported by the terminal)
 	dim_inactive = false, -- "non-current" windows are dimmed
