@@ -95,12 +95,6 @@ function M.setup(config, palette)
 		for plugin, group in pairs(M.plugins) do
 			if plugins[plugin] then theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group)) end
 		end
-		-- special case for mini.nvim
-		if plugins["mini.nvim"] then
-			for _, group in pairs(M.plugins) do
-				if group:find("^mini_") then theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group)) end
-			end
-		end
 
 	-- without lazy.nvim we just load all of the plugins
 	else
