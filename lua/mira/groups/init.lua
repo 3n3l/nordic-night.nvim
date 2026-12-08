@@ -1,19 +1,111 @@
 local M = {}
 
+M.plugins = {
+	["aerial.nvim"] = "aerial",
+	["alpha-nvim"] = "alpha",
+	["artio.nvim"] = "artio",
+	["avante.nvim"] = "avante",
+	["barbar.nvim"] = "barbar",
+	["beacon.nvim"] = "beacon",
+	["blink.cmp"] = "blink_cmp",
+	["blink.indent"] = "blink_indent",
+	["blink.pairs"] = "blink_pairs",
+	["buffon.nvim"] = "buffon",
+	["coc.nvim"] = "coc_nvim",
+	["colorful-winsep.nvim"] = "colorful_winsep",
+	["copilot.vim"] = "copilot_vim",
+	["dashboard-nvim"] = "dashboard",
+	["diffview.nvim"] = "diffview",
+	["dropbar.nvim"] = "dropbar",
+	["fidget.nvim"] = "fidget",
+	["flash.nvim"] = "flash",
+	["fzf-lua"] = "fzf",
+	["gitgraph.nvim"] = "gitgraph",
+	["gitsigns.nvim"] = "gitsigns",
+	["grug-far.nvim"] = "grug_far",
+	["harpoon"] = "harpoon",
+	["headlines.nvim"] = "headlines",
+	["hop.nvim"] = "hop",
+	["indent-blankline.nvim"] = "indent_blankline",
+	["leap.nvim"] = "leap",
+	["lightspeed.nvim"] = "lightspeed",
+	["lir.nvim"] = "lir",
+	["lspsaga.nvim"] = "lsp_saga",
+	["markview.nvim"] = "markview",
+	["mason.nvim"] = "mason",
+	["mini.nvim"] = "mini",
+	["neo-tree.nvim"] = "neotree",
+	["neogit"] = "neogit",
+	["neotest"] = "neotest",
+	["notifier.nvim"] = "notifier",
+	["nvim-cmp"] = "cmp",
+	["nvim-dap"] = "dap",
+	["nvim-dap-ui"] = "dap_ui",
+	["nvim-navic"] = "navic",
+	["nvim-notify"] = "notify",
+	["nvim-surround"] = "nvim_surround",
+	["nvim-tree.lua"] = "nvimtree",
+	["nvim-treesitter-context"] = "treesitter_context",
+	["nvim-ts-rainbow"] = "ts_rainbow",
+	["nvim-ts-rainbow2"] = "ts_rainbow2",
+	["nvim-ufo"] = "ufo",
+	["nvim-window-picker"] = "window_picker",
+	["octo.nvim"] = "octo",
+	["overseer.nvim"] = "overseer",
+	["pounce.nvim"] = "pounce",
+	["rainbow-delimiters.nvim"] = "rainbow_delimiters",
+	["render-markdown.nvim"] = "render_markdown",
+	["snacks.nvim"] = "snacks",
+	["symbols-outline.nvim"] = "symbols_outline",
+	["telekasten.nvim"] = "telekasten",
+	["telescope.nvim"] = "telescope",
+	["trouble.nvim"] = "lsp_trouble",
+	["vim-dadbod-ui"] = "dadbod_ui",
+	["vim-fern"] = "fern",
+	["vim-gitgutter"] = "gitgutter",
+	["vim-illuminate"] = "illuminate",
+	["vim-sandwich"] = "sandwich",
+	["vim-signify"] = "signify",
+	["vim-sneak"] = "vim_sneak",
+	["vimwiki"] = "vimwiki",
+	["which-key.nvim"] = "which_key",
+}
+
 ---@param config Config
 ---@param palette Palette
 ---@return Highlights
 function M.setup(config, palette)
-	local groups = { treesitter = true, syntax = true, editor = true, lsp = true }
-	groups = vim.tbl_deep_extend("force", groups, config.integrations)
-
 	local theme = {}
-	for name, enabled in pairs(groups) do
-		if enabled == true then
-			local group = require("mira.groups." .. tostring(name)).setup(config, palette)
-			for k, v in pairs(group) do
-				theme[k] = v
+
+	---@param path string
+	---@return Highlights
+	local load_highlights = function(path)
+		local ok, result = pcall(function() return require(path).setup(config, palette) end)
+		if ok then return result end
+		return {}
+	end
+
+	theme = vim.tbl_deep_extend("force", theme, load_highlights("mira.groups.editor"), load_highlights("mira.groups.lsp"))
+	theme = vim.tbl_deep_extend("force", theme, load_highlights("mira.groups.treesitter"), load_highlights("mira.groups.syntax"))
+
+	-- we can use lazy.nvim to automatically load installed plugins
+	local path = "mira.groups.integrations"
+	if package.loaded.lazy then
+		local plugins = require("lazy.core.config").plugins
+		for plugin, group in pairs(M.plugins) do
+			if plugins[plugin] then theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group)) end
+		end
+		-- special case for mini.nvim
+		if plugins["mini.nvim"] then
+			for _, group in pairs(M.plugins) do
+				if group:find("^mini_") then theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group)) end
 			end
+		end
+
+	-- without lazy.nvim we just load all of the plugins
+	else
+		for _, group in pairs(M.plugins) do
+			theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group))
 		end
 	end
 

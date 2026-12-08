@@ -3,8 +3,8 @@ local M = {}
 ---@class Config
 ---@field style? string
 local defaults = {
-	-- this theme comes in two styles `mira_dark` and `mira_light`,
-	-- which will automatically be set based with `set background = light|dark`.
+	-- This theme comes in two styles `mira_dark` and `mira_light`, the style
+	-- will be set automatically with `set background = light|dark`.
 	background = {
 		light = "mira_light",
 		dark = "mira_dark"
@@ -52,6 +52,8 @@ local defaults = {
 		},
 	},
 
+	-- If lazy.nvim is used a the plugin manager we will use all installed plugins automatically.
+	-- Otherwise, all plugin integrations will be installed.
 	integrations = {},
 
 	--- You can override specific color groups to use other groups or a hex color
