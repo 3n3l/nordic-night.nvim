@@ -22,7 +22,7 @@ function M.get(config, palette)
 	}
 
 	local syntax = require("catppuccin.groups.syntax").get()
-	local darkening_percentage = config.transparent and U.vary_color({ latte = 0.15 }, 0.28) or 0.095
+	local darkening_percentage = config.transparent and U.vary_color({ light = 0.15 }, 0.28) or 0.095
 
 	for i = 1, 6 do
 		local color = syntax["rainbow" .. i].fg

@@ -3,7 +3,7 @@ local M = {}
 M.url = "https://github.com/s1n7ax/nvim-window-picker"
 
 ---@param config Config
----@param C Palette
+---@param palette Palette
 function M.get(config, palette)
 	return {
 		WindowPickerStatusLine = { fg = palette.red, style = { "bold" } },

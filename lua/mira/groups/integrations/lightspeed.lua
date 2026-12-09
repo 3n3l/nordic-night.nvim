@@ -8,7 +8,7 @@ function M.get(config, palette)
 	return {
 		LightspeedLabel = { fg = palette.red, style = { "bold", "underline" } },
 		LightspeedLabelDistant = {
-			fg = U.vary_color({ latte = palette.blue }, palette.sky),
+			fg = U.vary_color({ light = palette.blue }, palette.sky),
 			style = { "bold", "underline" },
 		},
 		LightspeedShortcut = {
@@ -17,7 +17,7 @@ function M.get(config, palette)
 			style = { "bold" },
 		},
 		LightspeedMaskedChar = {
-			fg = U.vary_color({ latte = U.lighten(palette.pink, 0.7, palette.text) }, U.darken(palette.pink, 0.7, palette.base)),
+			fg = U.vary_color({ light = U.lighten(palette.pink, 0.7, palette.text) }, U.darken(palette.pink, 0.7, palette.base)),
 		},
 		LightspeedUnlabeledMatch = { fg = palette.text, style = { "bold" } },
 		LightspeedGreyWash = { link = "Comment" },

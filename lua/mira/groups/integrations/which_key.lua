@@ -3,7 +3,7 @@ local M = {}
 M.url = "https://github.com/folke/which-key.nvim"
 
 ---@param config Config
----@param C Palette
+---@param palette Palette
 function M.get(config, palette)
 	return {
 		WhichKey = { link = "NormalFloat" },

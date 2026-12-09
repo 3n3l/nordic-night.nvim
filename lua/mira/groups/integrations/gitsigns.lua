@@ -5,7 +5,8 @@ M.url = "https://github.com/lewis6991/gitsigns.nvim"
 ---@param config Config
 ---@param palette Palette
 function M.get(config, palette)
-	local transparent = U.nonnil(config.integrations.gitsigns.transparent, config.transparent)
+	local transparent = config.integrations.gitsigns.transparent or config.transparent
+	vim.print("transparent = ", transparent)
 
 	if transparent then
 		return {

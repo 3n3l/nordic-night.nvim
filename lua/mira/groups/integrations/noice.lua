@@ -21,7 +21,7 @@ function M.get(config, palette)
 		},
 		NoiceFormatProgressTodo = {
 			bg = config.transparent and palette.none
-				or U.vary_color({ latte = U.lighten(palette.mantle, 0.70, palette.base) }, U.darken(palette.surface0, 0.64, palette.base)),
+				or U.vary_color({ light = U.lighten(palette.mantle, 0.70, palette.base) }, U.darken(palette.surface0, 0.64, palette.base)),
 			fg = palette.subtext0,
 		},
 	}

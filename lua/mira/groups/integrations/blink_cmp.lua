@@ -5,9 +5,7 @@ M.url = "https://github.com/saghen/blink.cmp"
 ---@param config Config
 ---@param palette Palette
 function M.get(config, palette)
-	local style = config.integrations.blink_cmp.style
-
-	local highlights = {
+	return {
 		BlinkCmpLabel = { fg = palette.overlay2 },
 		BlinkCmpLabelDeprecated = { fg = palette.overlay0, style = { "strikethrough" } },
 		BlinkCmpKind = { fg = palette.blue },
@@ -48,17 +46,6 @@ function M.get(config, palette)
 		BlinkCmpKindTypeParameter = { fg = palette.maroon },
 		BlinkCmpKindCopilot = { fg = palette.teal },
 	}
-
-	if style == "bordered" then
-		-- uses FloatBorder.fg and Pmenu.bg
-		highlights["BlinkCmpMenuBorder"] = {
-			fg = palette.blue,
-			bg = (config.transparent and vim.o.pumblend == 0) and palette.none or palette.mantle,
-		}
-		highlights["BlinkCmpDocBorder"] = { link = "FloatBorder" }
-	end
-
-	return highlights
 end
 
 return M

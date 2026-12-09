@@ -22,20 +22,21 @@ function M.get(config, palette)
 		TelescopePromptPrefix = { fg = palette.flamingo },
 	}
 
-	if config.float.solid then
-		hlgroups["TelescopePreviewTitle"] = {
-			fg = palette.crust,
-			bg = palette.green,
-		}
-		hlgroups["TelescopePromptTitle"] = {
-			fg = palette.crust,
-			bg = palette.red,
-		}
-		hlgroups["TelescopeResultsTitle"] = {
-			fg = palette.crust,
-			bg = palette.lavender,
-		}
-	end
+	-- -- TODO: replace this with a hardcoded style later on
+	-- if config.float.solid then
+	-- 	hlgroups["TelescopePreviewTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.green,
+	-- 	}
+	-- 	hlgroups["TelescopePromptTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.red,
+	-- 	}
+	-- 	hlgroups["TelescopeResultsTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.lavender,
+	-- 	}
+	-- end
 
 	return hlgroups
 end

@@ -56,8 +56,8 @@ function M.get(config, palette)
 		SnacksIndentScope = { fg = indent_scope_color },
 
 		SnacksPickerSelected = {
-			fg = config.float.transparent and palette.flamingo or palette.text,
-			bg = config.float.transparent and palette.none or palette.surface0,
+			fg = config.transparent and palette.flamingo or palette.text,
+			bg = config.transparent and palette.none or palette.surface0,
 			style = { "bold" },
 		},
 		SnacksPickerMatch = { fg = palette.blue },
@@ -69,24 +69,25 @@ function M.get(config, palette)
 		SnacksPickerPrompt = { fg = palette.flamingo },
 	}
 
-	if config.float.solid then
-		hlgroups["SnacksPickerTitle"] = {
-			fg = palette.crust,
-			bg = palette.mauve,
-		}
-		hlgroups["SnacksPickerPreviewTitle"] = {
-			fg = palette.crust,
-			bg = palette.green,
-		}
-		hlgroups["SnacksPickerInputTitle"] = {
-			fg = palette.crust,
-			bg = palette.red,
-		}
-		hlgroups["SnacksPickerListTitle"] = {
-			fg = palette.crust,
-			bg = palette.lavender,
-		}
-	end
+	-- -- TODO: replace this with a hardcoded style later on
+	-- if config.float.solid then
+	-- 	hlgroups["SnacksPickerTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.mauve,
+	-- 	}
+	-- 	hlgroups["SnacksPickerPreviewTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.green,
+	-- 	}
+	-- 	hlgroups["SnacksPickerInputTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.red,
+	-- 	}
+	-- 	hlgroups["SnacksPickerListTitle"] = {
+	-- 		fg = palette.crust,
+	-- 		bg = palette.lavender,
+	-- 	}
+	-- end
 
 	return hlgroups
 end

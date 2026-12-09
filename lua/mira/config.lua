@@ -7,7 +7,7 @@ local defaults = {
 	-- will be set automatically with `set background = light|dark`.
 	background = {
 		light = "mira_light",
-		dark = "mira_dark"
+		dark = "mira_dark",
 	},
 
 	transparent = false, -- Transparent background (as supported by the terminal)
@@ -51,10 +51,6 @@ local defaults = {
 			background = true,
 		},
 	},
-
-	-- If lazy.nvim is used a the plugin manager we will use all installed plugins automatically.
-	-- Otherwise, all plugin integrations will be installed.
-	integrations = {},
 
 	--- You can override specific color groups to use other groups or a hex color
 	--- Function will be called with a Colorscheme table

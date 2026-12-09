@@ -5,12 +5,9 @@ M.url = "https://github.com/echasnovski/mini.nvim"
 ---@param config Config
 ---@param palette Palette
 function M.get(config, palette)
-	local transparent = config.transparent
-	local bg_highlight = transparent and "NONE" or palette.base
+	local bg_highlight = config.transparent and "NONE" or palette.base
+	local inactive_bg = config.transparent and "NONE" or palette.mantle
 
-	local inactive_bg = transparent and "NONE" or palette.mantle
-
-	local indentscope_color = U.select_color(config.integrations.mini.indentscope_color, "overlay2")
 	return {
 		MiniAnimateCursor = { style = { "reverse", "nocombine" } },
 		MiniAnimateNormalFloat = { link = "NormalFloat" },
@@ -54,12 +51,9 @@ function M.get(config, palette)
 		MiniFilesFile = { fg = palette.text },
 		MiniFilesNormal = { link = "NormalFloat" },
 		MiniFilesTitle = { link = "FloatTitle" },
-		MiniFilesTitleFocused = config.float.solid and {
-			fg = palette.crust,
-			bg = palette.mauve,
-		} or {
+		MiniFilesTitleFocused = {
 			fg = palette.subtext0,
-			bg = (config.float.transparent and vim.o.winblend == 0) and palette.none or palette.mantle,
+			bg = (config.transparent and vim.o.winblend == 0) and palette.none or palette.mantle,
 			style = { "bold" },
 		},
 
@@ -78,7 +72,7 @@ function M.get(config, palette)
 		MiniIconsRed = { fg = palette.red },
 		MiniIconsYellow = { fg = palette.yellow },
 
-		MiniIndentscopeSymbol = { fg = indentscope_color },
+		MiniIndentscopeSymbol = { fg = palette.overlay2 },
 
 		MiniJump = { fg = palette.overlay2, bg = palette.pink },
 
@@ -100,10 +94,7 @@ function M.get(config, palette)
 
 		MiniPickBorder = { link = "FloatBorder" },
 		MiniPickBorderBusy = { link = "DiagnosticFloatingWarn" },
-		MiniPickBorderText = config.float.solid and {
-			fg = palette.crust,
-			bg = palette.mauve,
-		} or { fg = palette.mauve, bg = (config.float.transparent and vim.o.winblend == 0) and palette.none or palette.mantle },
+		MiniPickBorderText = { fg = palette.mauve, bg = (config.transparent and vim.o.winblend == 0) and palette.none or palette.mantle },
 		MiniPickIconDirectory = { link = "Directory" },
 		MiniPickIconFile = { link = "MiniPickNormal" },
 		MiniPickHeader = { link = "DiagnosticFloatingHint" },
@@ -117,14 +108,14 @@ function M.get(config, palette)
 		MiniPickNormal = { link = "NormalFloat" },
 		MiniPickPreviewLine = { link = "CursorLine" },
 		MiniPickPreviewRegion = { link = "IncSearch" },
-		MiniPickPrompt = { fg = palette.text, bg = config.float.transparent and palette.none or palette.mantle },
+		MiniPickPrompt = { fg = palette.text, bg = config.transparent and palette.none or palette.mantle },
 		MiniPickPromptCaret = {
 			fg = palette.flamingo,
-			bg = config.float.transparent and palette.none or palette.mantle,
+			bg = config.transparent and palette.none or palette.mantle,
 		},
 		MiniPickPromptPrefix = {
 			fg = palette.flamingo,
-			bg = config.float.transparent and palette.none or palette.mantle,
+			bg = config.transparent and palette.none or palette.mantle,
 		},
 
 		MiniStarterCurrent = {},

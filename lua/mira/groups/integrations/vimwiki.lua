@@ -3,7 +3,7 @@ local M = {}
 M.url = "https://github.com/vimwiki/vimwiki"
 
 ---@param config Config
----@param C Palette
+---@param palette Palette
 function M.get(config, palette)
 	return {
 		VimwikiLink = { fg = palette.sky, bg = palette.none },

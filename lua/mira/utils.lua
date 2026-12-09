@@ -27,4 +27,14 @@ function M.blend(_fg, _bg, alpha)
 	return string.format("#%02X%02X%02X", blendChannel(1), blendChannel(2), blendChannel(3))
 end
 
+function M.vary_color(palettes, default)
+	if palettes[vim.o.background] ~= nil then return palettes[vim.o.background] end
+	return default
+end
+
+M.bg = "#000000"
+M.fg = "#ffffff"
+function M.darken(hex, amount, bg) return M.blend(hex, bg or M.bg, math.abs(amount)) end
+function M.lighten(hex, amount, fg) return M.blend(hex, fg or M.fg, math.abs(amount)) end
+
 return M

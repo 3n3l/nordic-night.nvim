@@ -8,7 +8,7 @@ M.url = "https://github.com/OXY2DEV/markview.nvim"
 ---@param config Config
 ---@param palette Palette
 function M.get(config, palette)
-	local darkening_percentage = config.transparent and U.vary_color({ latte = 0.15 }, 0.28) or 0.095
+	local darkening_percentage = config.transparent and U.vary_color({ light = 0.15 }, 0.28) or 0.095
 
 	local blockquote_bg = not config.transparent and palette.mantle or nil
 

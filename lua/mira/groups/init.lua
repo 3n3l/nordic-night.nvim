@@ -89,11 +89,14 @@ function M.setup(config, palette)
 	theme = vim.tbl_deep_extend("force", theme, load_highlights("mira.groups.treesitter"), load_highlights("mira.groups.syntax"))
 
 	-- we can use lazy.nvim to automatically load installed plugins
-	local path = "mira.groups.integrations"
+	local path = "mira.groups.integrations."
+	-- TODO: undo this after testing!
 	if package.loaded.lazy then
 		local plugins = require("lazy.core.config").plugins
 		for plugin, group in pairs(M.plugins) do
-			if plugins[plugin] then theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group)) end
+			if plugins[plugin] then
+				theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group))
+			end
 		end
 
 	-- without lazy.nvim we just load all of the plugins
