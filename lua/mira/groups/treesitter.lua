@@ -1,8 +1,8 @@
-M = {}
+local M = {}
 
 --- @param config Config
 --- @param palette Palette
-M.setup = function(config, palette)
+M.get = function(config, palette)
 	local colors = {
 		["@variable"] = { fg = palette.text, style = config.styles.variables or {} }, -- Any variable name that does not have another highlight.
 		["@variable.builtin"] = { fg = palette.red, style = config.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.

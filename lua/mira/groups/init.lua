@@ -80,7 +80,7 @@ function M.setup(config, palette)
 	---@param path string
 	---@return Highlights
 	local load_highlights = function(path)
-		local ok, result = pcall(function() return require(path).setup(config, palette) end)
+		local ok, result = pcall(function() return require(path).get(config, palette) end)
 		if ok then return result end
 		return {}
 	end

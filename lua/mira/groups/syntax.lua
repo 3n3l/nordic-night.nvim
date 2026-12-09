@@ -1,10 +1,8 @@
-local utils = require("mira.utils")
-
-M = {}
+local M = {}
 
 --- @param config Config
 --- @param palette Palette
-M.setup = function(config, palette)
+M.get = function(config, palette)
 	return {
 		Comment = { fg = palette.overlay2, style = config.styles.comments }, -- just comments
 		SpecialComment = { link = "Special" }, -- special things inside a comment
@@ -76,10 +74,10 @@ M.setup = function(config, palette)
 		diffFile = { fg = palette.blue },
 		diffLine = { fg = palette.overlay0 },
 		diffIndexLine = { fg = palette.teal },
-		DiffAdd = { bg = utils.blend(palette.green, palette.base, 0.18) }, -- diff mode: Added line |diff.txt|
-		DiffChange = { bg = utils.blend(palette.blue, palette.base, 0.07) }, -- diff mode: Changed line |diff.txt|
-		DiffDelete = { bg = utils.blend(palette.red, palette.base, 0.18) }, -- diff mode: Deleted line |diff.txt|
-		DiffText = { bg = utils.blend(palette.blue, palette.base, 0.30) }, -- diff mode: Changed text within a changed line |diff.txt|
+		DiffAdd = { bg = U.blend(palette.green, palette.base, 0.18) }, -- diff mode: Added line |diff.txt|
+		DiffChange = { bg = U.blend(palette.blue, palette.base, 0.07) }, -- diff mode: Changed line |diff.txt|
+		DiffDelete = { bg = U.blend(palette.red, palette.base, 0.18) }, -- diff mode: Deleted line |diff.txt|
+		DiffText = { bg = U.blend(palette.blue, palette.base, 0.30) }, -- diff mode: Changed text within a changed line |diff.txt|
 		-- NeoVim
 		healthError = { fg = palette.red },
 		healthSuccess = { fg = palette.teal },

@@ -1,10 +1,8 @@
-local utils = require("mira.utils")
-
-M = {}
+local M = {}
 
 --- @param config Config
 --- @param palette Palette
-M.setup = function(config, palette)
+M.get = function(config, palette)
 	return {
 		ColorColumn = { bg = palette.surface0 }, -- used for the columns set with 'colorcolumn'
 		Conceal = { fg = palette.overlay1 }, -- placeholder characters substituted for concealed text (see 'conceallevel')
@@ -12,7 +10,7 @@ M.setup = function(config, palette)
 		lCursor = { fg = palette.base, bg = palette.rosewater }, -- the character under the cursor when |language-mapping| is used (see 'guicursor')
 		CursorIM = { fg = palette.base, bg = palette.rosewater }, -- like Cursor, but used when in IME mode |CursorIM|
 		CursorColumn = { bg = palette.mantle }, -- Screen-column at the cursor, when 'cursorcolumn' is set.
-		CursorLine = { bg = utils.blend(palette.surface0, palette.base, 0.7) }, -- Screen-line at the cursor, when 'cursorline' is set.
+		CursorLine = { bg = U.blend(palette.surface0, palette.base, 0.7) }, -- Screen-line at the cursor, when 'cursorline' is set.
 		Dimmed = { fg = palette.overlay1 },
 		Directory = { fg = palette.blue }, -- directory names (and other special names in listings)
 		EndOfBuffer = { fg = palette.surface1 }, -- filler lines (~) after the end of the buffer. By default, this is highlighted like |hl-NonText|.
@@ -25,7 +23,7 @@ M.setup = function(config, palette)
 		Substitute = { bg = palette.surface1, fg = palette.red }, -- |:substitute| replacement text highlighting
 		LineNr = { fg = palette.surface1 }, -- Line number for ":number" and ":#" commands, and when 'number' or 'relativenumber' option is set.
 		CursorLineNr = { fg = palette.lavender }, -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line. highlights the number in numberline.
-		MatchParen = { fg = palette.peach, bg = utils.blend(palette.surface1, palette.base, 0.7), style = { "bold" } }, -- The character under the cursor or just before it, if it is a paired bracket, and its match. |pi_paren.txt|
+		MatchParen = { fg = palette.peach, bg = U.blend(palette.surface1, palette.base, 0.7), style = { "bold" } }, -- The character under the cursor or just before it, if it is a paired bracket, and its match. |pi_paren.txt|
 		ModeMsg = { fg = palette.text, style = { "bold" } }, -- 'showmode' message (e.g., "-- INSERT -- ")
 		-- MsgArea = { fg = palette.text }, -- Area for messages and cmdline, don't set this highlight because of https://github.com/neovim/neovim/issues/17832
 		MsgSeparator = { link = "WinSeparator" }, -- Separator for scrolled messages, `msgsep` flag of 'display'
@@ -62,9 +60,9 @@ M.setup = function(config, palette)
 		ComplHint = { fg = palette.subtext0 }, -- Virtual text of the currently selected completion.
 		ComplHintMore = { link = "Question" }, -- The additional information of the virtual text.
 		Question = { fg = palette.blue }, -- |hit-enter| prompt and yes/no questions
-		QuickFixLine = { bg = utils.blend(palette.surface1, palette.base, 0.7), style = { "bold" } }, -- Current |quickfix| item in the quickfix window. Combined with |hl-CursorLine| when the cursor is there.
-		Search = { bg = utils.blend(palette.sky, palette.base, 0.3), fg = palette.text }, -- Last search pattern highlighting (see 'hlsearch').  Also used for similar items that need to stand out.
-		IncSearch = { bg = utils.blend(palette.sky, palette.base, 0.9), fg = palette.mantle }, -- 'incsearch' highlighting; also used for the text replaced with ":s///c"
+		QuickFixLine = { bg = U.blend(palette.surface1, palette.base, 0.7), style = { "bold" } }, -- Current |quickfix| item in the quickfix window. Combined with |hl-CursorLine| when the cursor is there.
+		Search = { bg = U.blend(palette.sky, palette.base, 0.3), fg = palette.text }, -- Last search pattern highlighting (see 'hlsearch').  Also used for similar items that need to stand out.
+		IncSearch = { bg = U.blend(palette.sky, palette.base, 0.9), fg = palette.mantle }, -- 'incsearch' highlighting; also used for the text replaced with ":s///c"
 		CurSearch = { bg = palette.red, fg = palette.mantle }, -- 'cursearch' highlighting: highlights the current search you're on differently
 		SpecialKey = { link = "NonText" }, -- Unprintable characters: text displayed differently from what it really is.  But not 'listchars' textspace. |hl-Whitespace|
 		SpellBad = { sp = palette.red, style = { "undercurl" } }, -- Word that is not recognized by the spellchecker. |spell| Combined with the highlighting used otherwise.

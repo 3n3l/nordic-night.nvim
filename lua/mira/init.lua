@@ -1,5 +1,7 @@
 local M = {}
 
+U = require("mira.utils")
+
 ---@type {light?: string, dark?: string}
 M.background = {}
 

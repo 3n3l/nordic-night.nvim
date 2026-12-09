@@ -1,10 +1,8 @@
-local utils = require("mira.utils")
-
-M = {}
+local M = {}
 
 --- @param config Config
 --- @param palette Palette
-M.setup = function(config, palette)
+M.get = function(config, palette)
 	local virtual_text = config.lsp_styles.virtual_text
 	local underlines = config.lsp_styles.underlines
 	local inlay_hints = config.lsp_styles.inlay_hints
@@ -17,7 +15,7 @@ M.setup = function(config, palette)
 
 	local darkening_percentage = 0.095
 	local darken = function(fg, bg)
-		return utils.blend(fg, bg, darkening_percentage)
+		return U.blend(fg, bg, darkening_percentage)
 	end
 
 	return {
@@ -103,7 +101,7 @@ M.setup = function(config, palette)
 			-- fg of `Comment`
 			fg = palette.overlay0,
 			-- bg of `CursorLine`
-			bg = (config.transparent or not inlay_hints.background) and palette.none or utils.blend(palette.surface0, palette.base, 0.7),
+			bg = (config.transparent or not inlay_hints.background) and palette.none or U.blend(palette.surface0, palette.base, 0.7),
 		}, -- virtual text of the inlay hints
 		LspInfoBorder = { link = "FloatBorder" }, -- LspInfo border
 	}
