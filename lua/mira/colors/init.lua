@@ -8,6 +8,8 @@ function M.setup(opts)
 	-- the user might have defined own colors, overwrite with them:
 	config.on_colors(colors.palette)
 
+	colors.none = "NONE"
+
 	return colors
 end
 
