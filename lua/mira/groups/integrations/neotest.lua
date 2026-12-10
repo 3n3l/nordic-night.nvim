@@ -4,22 +4,22 @@ M.url = "https://github.com/nvim-neotest/neotest"
 
 function M.get()
 	return {
-		NeotestPassed = { fg = P.green },
-		NeotestFailed = { fg = P.red },
-		NeotestRunning = { fg = P.yellow },
-		NeotestSkipped = { fg = P.blue },
-		NeotestTest = { fg = P.text },
-		NeotestNamespace = { fg = P.mauve },
+		NeotestPassed = { fg = CLRS.green },
+		NeotestFailed = { fg = CLRS.red },
+		NeotestRunning = { fg = CLRS.yellow },
+		NeotestSkipped = { fg = CLRS.blue },
+		NeotestTest = { fg = CLRS.text },
+		NeotestNamespace = { fg = CLRS.mauve },
 		NeotestFocused = { style = { "bold", "underline" } },
-		NeotestFile = { fg = P.blue },
-		NeotestDir = { fg = P.blue },
-		NeotestIndent = { fg = P.overlay1 },
-		NeotestExpandMarker = { fg = P.overlay1 },
-		NeotestAdapterName = { fg = P.maroon },
-		NeotestWinSelect = { fg = P.blue, style = { "bold" } },
-		NeotestMarked = { fg = P.peach, style = { "bold" } },
-		NeotestTarget = { fg = P.red },
-		NeotestUnknown = { fg = P.text },
+		NeotestFile = { fg = CLRS.blue },
+		NeotestDir = { fg = CLRS.blue },
+		NeotestIndent = { fg = CLRS.overlay1 },
+		NeotestExpandMarker = { fg = CLRS.overlay1 },
+		NeotestAdapterName = { fg = CLRS.maroon },
+		NeotestWinSelect = { fg = CLRS.blue, style = { "bold" } },
+		NeotestMarked = { fg = CLRS.peach, style = { "bold" } },
+		NeotestTarget = { fg = CLRS.red },
+		NeotestUnknown = { fg = CLRS.text },
 	}
 end
 

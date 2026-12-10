@@ -2,24 +2,25 @@ local M = {}
 
 M.url = "https://github.com/folke/noice.nvim"
 
-local virtual_text = C.lsp_styles.virtual_text
+local virtual_text = OPTS.lsp_styles.virtual_text
 
 function M.get()
 	return { -- Personally the default integration is already pretty good
-		NoiceCmdline = { fg = P.text },
-		NoiceCmdlineIcon = { fg = P.sky, style = virtual_text.information },
-		NoiceCmdlineIconSearch = { fg = P.yellow },
-		NoiceCmdlinePopupBorder = { fg = P.lavender },
-		NoiceCmdlinePopupBorderSearch = { fg = P.yellow },
-		NoiceConfirmBorder = { fg = P.blue },
-		NoiceMini = { fg = P.subtext0, blend = 0 },
+		NoiceCmdline = { fg = CLRS.text },
+		NoiceCmdlineIcon = { fg = CLRS.sky, style = virtual_text.information },
+		NoiceCmdlineIconSearch = { fg = CLRS.yellow },
+		NoiceCmdlinePopupBorder = { fg = CLRS.lavender },
+		NoiceCmdlinePopupBorderSearch = { fg = CLRS.yellow },
+		NoiceConfirmBorder = { fg = CLRS.blue },
+		NoiceMini = { fg = CLRS.subtext0, blend = 0 },
 		NoiceFormatProgressDone = {
-			bg = C.transparent and P.none or U.darken(P.sky, 0.30, P.base),
-			fg = P.subtext0,
+			bg = OPTS.transparent and CLRS.none or UTIL.darken(CLRS.sky, 0.30, CLRS.base),
+			fg = CLRS.subtext0,
 		},
 		NoiceFormatProgressTodo = {
-			bg = C.transparent and P.none or U.vary_color({ light = U.lighten(P.mantle, 0.70, P.base) }, U.darken(P.surface0, 0.64, P.base)),
-			fg = P.subtext0,
+			bg = OPTS.transparent and CLRS.none
+				or UTIL.vary_color({ light = UTIL.lighten(CLRS.mantle, 0.70, CLRS.base) }, UTIL.darken(CLRS.surface0, 0.64, CLRS.base)),
+			fg = CLRS.subtext0,
 		},
 	}
 end

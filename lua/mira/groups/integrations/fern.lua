@@ -4,7 +4,7 @@ M.url = "https://github.com/lambdalisue/vim-fern"
 
 function M.get()
 	return {
-		FernBranchText = { fg = P.blue },
+		FernBranchText = { fg = CLRS.blue },
 	}
 end
 

@@ -4,23 +4,23 @@ M.url = "https://github.com/tamago324/lir.nvim"
 
 function M.get()
 	return {
-		LirFloatNormal = { fg = P.text, bg = C.transparent and P.none or P.mantle },
+		LirFloatNormal = { fg = CLRS.text, bg = OPTS.transparent and CLRS.none or CLRS.mantle },
 		LirFloatBorder = {
-			fg = C.transparent and P.surface1 or P.base,
-			bg = C.transparent and P.none or P.base,
+			fg = OPTS.transparent and CLRS.surface1 or CLRS.base,
+			bg = OPTS.transparent and CLRS.none or CLRS.base,
 		},
 		LirFloatCursorLine = { link = "CursorLine" },
-		LirDir = { fg = P.blue },
-		LirSymLink = { fg = P.pink },
-		LirEmptyDirText = { fg = P.blue },
-		LirFloatCurdirWindowNormal = { fg = P.text },
-		LirFloatCurdirWindowDirName = { fg = P.lavender, style = { "bold" } },
-		LirGitStatusBracket = { fg = P.overlay0 },
-		LirGitStatusIndex = { fg = P.blue },
-		LirGitStatusWorktree = { fg = P.yellow },
-		LirGitStatusUnmerged = { fg = P.red },
-		LirGitStatusUntracked = { fg = P.subtext0 },
-		LirGitStatusIgnored = { fg = P.subtext0 },
+		LirDir = { fg = CLRS.blue },
+		LirSymLink = { fg = CLRS.pink },
+		LirEmptyDirText = { fg = CLRS.blue },
+		LirFloatCurdirWindowNormal = { fg = CLRS.text },
+		LirFloatCurdirWindowDirName = { fg = CLRS.lavender, style = { "bold" } },
+		LirGitStatusBracket = { fg = CLRS.overlay0 },
+		LirGitStatusIndex = { fg = CLRS.blue },
+		LirGitStatusWorktree = { fg = CLRS.yellow },
+		LirGitStatusUnmerged = { fg = CLRS.red },
+		LirGitStatusUntracked = { fg = CLRS.subtext0 },
+		LirGitStatusIgnored = { fg = CLRS.subtext0 },
 	}
 end
 

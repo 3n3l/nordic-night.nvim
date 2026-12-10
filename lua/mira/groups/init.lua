@@ -78,7 +78,7 @@ function M.setup()
 	---@param path string
 	---@return Highlights
 	local load_highlights = function(path)
-		local ok, result = pcall(function() return require(path).get(C, P) end)
+		local ok, result = pcall(function() return require(path).get(OPTS, CLRS) end)
 		return ok and result or {}
 	end
 
@@ -103,7 +103,7 @@ function M.setup()
 	end
 
 	-- the user might have defined own highlights, overwrite with them:
-	C.on_highlights(theme, P)
+	OPTS.on_highlights(theme, CLRS)
 
 	-- Special case: set terminal colors from provided highlights:
 	for k, v in pairs(require("mira.groups.terminal").get()) do

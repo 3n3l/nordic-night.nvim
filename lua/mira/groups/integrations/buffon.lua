@@ -4,10 +4,10 @@ M.url = "https://github.com/francescarpi/buffon.nvim"
 
 function M.get()
 	return {
-		BuffonUnloadedBuffer = { fg = P.surface1 },
-		BuffonShortcut = { fg = P.peach },
-		BuffonLineActive = { fg = P.sapphire },
-		BuffonUnsavedIndicator = { fg = P.red },
+		BuffonUnloadedBuffer = { fg = CLRS.surface1 },
+		BuffonShortcut = { fg = CLRS.peach },
+		BuffonLineActive = { fg = CLRS.sapphire },
+		BuffonUnsavedIndicator = { fg = CLRS.red },
 	}
 end
 

@@ -5,11 +5,11 @@ M.url = "https://github.com/NeogitOrg/neogit"
 function M.get()
 	return {
 		NeogitBranch = {
-			fg = P.peach,
+			fg = CLRS.peach,
 			style = { "bold" },
 		},
 		NeogitRemote = {
-			fg = P.green,
+			fg = CLRS.green,
 			style = { "bold" },
 		},
 		NeogitUnmergedInto = {
@@ -28,225 +28,225 @@ function M.get()
 			link = "Comment",
 		},
 		NeogitHunkHeader = {
-			bg = U.darken(P.blue, 0.095, P.base),
-			fg = U.darken(P.blue, 0.5, P.base),
+			bg = UTIL.darken(CLRS.blue, 0.095, CLRS.base),
+			fg = UTIL.darken(CLRS.blue, 0.5, CLRS.base),
 		},
 		NeogitHunkHeaderHighlight = {
-			bg = U.darken(P.blue, 0.215, P.base),
-			fg = P.blue,
+			bg = UTIL.darken(CLRS.blue, 0.215, CLRS.base),
+			fg = CLRS.blue,
 		},
 		NeogitDiffContextHighlight = {
-			bg = P.surface0,
+			bg = CLRS.surface0,
 		},
 		NeogitDiffDeleteHighlight = {
-			bg = U.darken(P.red, 0.345, P.base),
-			fg = U.lighten(P.red, 0.850, P.text),
+			bg = UTIL.darken(CLRS.red, 0.345, CLRS.base),
+			fg = UTIL.lighten(CLRS.red, 0.850, CLRS.text),
 		},
 		NeogitDiffAddHighlight = {
-			bg = U.darken(P.green, 0.345, P.base),
-			fg = U.lighten(P.green, 0.850, P.text),
+			bg = UTIL.darken(CLRS.green, 0.345, CLRS.base),
+			fg = UTIL.lighten(CLRS.green, 0.850, CLRS.text),
 		},
 		NeogitDiffDelete = {
-			bg = U.darken(P.red, 0.095, P.base),
-			fg = U.darken(P.red, 0.800, P.base),
+			bg = UTIL.darken(CLRS.red, 0.095, CLRS.base),
+			fg = UTIL.darken(CLRS.red, 0.800, CLRS.base),
 		},
 		NeogitDiffDeleteInline = {
-			bg = U.darken(P.red, 0.500, P.base),
+			bg = UTIL.darken(CLRS.red, 0.500, CLRS.base),
 			style = { "bold" },
 		},
 		NeogitDiffAdd = {
-			bg = U.darken(P.green, 0.095, P.base),
-			fg = U.darken(P.green, 0.800, P.base),
+			bg = UTIL.darken(CLRS.green, 0.095, CLRS.base),
+			fg = UTIL.darken(CLRS.green, 0.800, CLRS.base),
 		},
 		NeogitDiffAddInline = {
-			bg = U.darken(P.green, 0.500, P.base),
+			bg = UTIL.darken(CLRS.green, 0.500, CLRS.base),
 			style = { "bold" },
 		},
 		NeogitCommitViewHeader = {
-			bg = U.darken(P.blue, 0.300, P.base),
-			fg = U.lighten(P.blue, 0.800, P.text),
+			bg = UTIL.darken(CLRS.blue, 0.300, CLRS.base),
+			fg = UTIL.lighten(CLRS.blue, 0.800, CLRS.text),
 		},
 		NeogitChangeModified = {
-			fg = P.blue,
+			fg = CLRS.blue,
 			style = { "bold" },
 		},
 		NeogitChangeDeleted = {
-			fg = P.red,
+			fg = CLRS.red,
 			style = { "bold" },
 		},
 		NeogitChangeAdded = {
-			fg = P.green,
+			fg = CLRS.green,
 			style = { "bold" },
 		},
 		NeogitChangeRenamed = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitChangeUpdated = {
-			fg = P.peach,
+			fg = CLRS.peach,
 			style = { "bold" },
 		},
 		NeogitChangeCopied = {
-			fg = P.pink,
+			fg = CLRS.pink,
 			style = { "bold" },
 		},
 		NeogitChangeBothModified = {
-			fg = P.yellow,
+			fg = CLRS.yellow,
 			style = { "bold" },
 		},
 		NeogitChangeNewFile = {
-			fg = P.green,
+			fg = CLRS.green,
 			style = { "bold" },
 		},
 		NeogitUntrackedfiles = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitUnstagedchanges = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitUnmergedchanges = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitUnpulledchanges = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitRecentcommits = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitStagedchanges = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitStashes = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitRebasing = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitNotificationInfo = {
-			fg = P.blue,
+			fg = CLRS.blue,
 		},
 		NeogitNotificationWarning = {
-			fg = P.yellow,
+			fg = CLRS.yellow,
 		},
 		NeogitNotificationError = {
-			fg = P.red,
+			fg = CLRS.red,
 		},
 		NeogitGraphRed = {
-			fg = P.red,
+			fg = CLRS.red,
 		},
 		NeogitGraphWhite = {
-			fg = P.base,
+			fg = CLRS.base,
 		},
 		NeogitGraphYellow = {
-			fg = P.yellow,
+			fg = CLRS.yellow,
 		},
 		NeogitGraphGreen = {
-			fg = P.green,
+			fg = CLRS.green,
 		},
 		NeogitGraphCyan = {
-			fg = P.blue,
+			fg = CLRS.blue,
 		},
 		NeogitGraphBlue = {
-			fg = P.blue,
+			fg = CLRS.blue,
 		},
 		NeogitGraphPurple = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 		},
 		NeogitGraphGray = {
-			fg = P.subtext1,
+			fg = CLRS.subtext1,
 		},
 		NeogitGraphOrange = {
-			fg = P.peach,
+			fg = CLRS.peach,
 		},
 		NeogitGraphBoldRed = {
-			fg = P.red,
+			fg = CLRS.red,
 			style = { "bold" },
 		},
 		NeogitGraphBoldWhite = {
-			fg = P.white,
+			fg = CLRS.white,
 			style = { "bold" },
 		},
 		NeogitGraphBoldYellow = {
-			fg = P.yellow,
+			fg = CLRS.yellow,
 			style = { "bold" },
 		},
 		NeogitGraphBoldGreen = {
-			fg = P.green,
+			fg = CLRS.green,
 			style = { "bold" },
 		},
 		NeogitGraphBoldCyan = {
-			fg = P.blue,
+			fg = CLRS.blue,
 			style = { "bold" },
 		},
 		NeogitGraphBoldBlue = {
-			fg = P.blue,
+			fg = CLRS.blue,
 			style = { "bold" },
 		},
 		NeogitGraphBoldPurple = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 			style = { "bold" },
 		},
 		NeogitGraphBoldGray = {
-			fg = P.subtext1,
+			fg = CLRS.subtext1,
 			style = { "bold" },
 		},
 		NeogitDiffContext = {
-			bg = P.base,
+			bg = CLRS.base,
 		},
 		NeogitPopupBold = {
 			style = { "bold" },
 		},
 		NeogitPopupSwitchKey = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 		},
 		NeogitPopupOptionKey = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 		},
 		NeogitPopupConfigKey = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 		},
 		NeogitPopupActionKey = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 		},
 		NeogitFilePath = {
-			fg = P.blue,
+			fg = CLRS.blue,
 			style = { "italic" },
 		},
 		NeogitDiffHeader = {
-			bg = P.base,
-			fg = P.blue,
+			bg = CLRS.base,
+			fg = CLRS.blue,
 			style = { "bold" },
 		},
 		NeogitDiffHeaderHighlight = {
-			bg = P.base,
-			fg = P.peach,
+			bg = CLRS.base,
+			fg = CLRS.peach,
 			style = { "bold" },
 		},
 		NeogitUnpushedTo = {
-			fg = P.lavender,
+			fg = CLRS.lavender,
 			style = { "bold" },
 		},
 		NeogitFold = {
-			fg = P.none,
-			bg = P.none,
+			fg = CLRS.none,
+			bg = CLRS.none,
 		},
 		NeogitSectionHeader = {
-			fg = P.mauve,
+			fg = CLRS.mauve,
 			style = { "bold" },
 		},
 		NeogitTagName = {
-			fg = P.yellow,
+			fg = CLRS.yellow,
 		},
 		NeogitTagDistance = {
-			fg = P.blue,
+			fg = CLRS.blue,
 		},
 		NeogitWinSeparator = {
 			link = "WinSeparator",

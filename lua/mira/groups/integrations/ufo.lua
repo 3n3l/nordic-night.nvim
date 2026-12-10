@@ -4,8 +4,8 @@ M.url = "https://github.com/kevinhwang91/nvim-ufo"
 
 M.get = function()
 	return {
-		UfoFoldedFg = { fg = P.lavender },
-		UfoFoldedEllipsis = { fg = P.crust, bg = P.blue },
+		UfoFoldedFg = { fg = CLRS.lavender },
+		UfoFoldedEllipsis = { fg = CLRS.crust, bg = CLRS.blue },
 	}
 end
 

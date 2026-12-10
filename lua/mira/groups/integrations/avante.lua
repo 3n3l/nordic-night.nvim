@@ -5,32 +5,32 @@ M.url = "https://github.com/yetone/avante.nvim"
 function M.get()
 	return {
 		-- titles
-		AvanteTitle = { fg = P.lavender },
-		AvanteReversedTitle = { fg = P.lavender },
+		AvanteTitle = { fg = CLRS.lavender },
+		AvanteReversedTitle = { fg = CLRS.lavender },
 
-		AvanteSubtitle = { fg = P.peach },
-		AvanteReversedSubtitle = { fg = P.peach },
+		AvanteSubtitle = { fg = CLRS.peach },
+		AvanteReversedSubtitle = { fg = CLRS.peach },
 
-		AvanteThirdTitle = { fg = P.blue },
-		AvanteReversedThirdTitle = { fg = P.blue },
+		AvanteThirdTitle = { fg = CLRS.blue },
+		AvanteReversedThirdTitle = { fg = CLRS.blue },
 
 		-- hints
-		AvanteInlineHint = { fg = P.overlay0 },
-		AvantePopupHint = { fg = P.overlay0 },
-		AvanteAnnotation = { fg = P.overlay0 },
-		AvanteSuggestion = { fg = P.overlay0 },
+		AvanteInlineHint = { fg = CLRS.overlay0 },
+		AvantePopupHint = { fg = CLRS.overlay0 },
+		AvanteAnnotation = { fg = CLRS.overlay0 },
+		AvanteSuggestion = { fg = CLRS.overlay0 },
 
 		-- conflicts
-		AvanteConflictCurrent = { bg = C.transparent and P.none or P.mantle, fg = P.green },
-		AvanteConflictCurrentLabel = { bg = C.transparent and P.none or P.mantle, fg = P.green },
+		AvanteConflictCurrent = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.green },
+		AvanteConflictCurrentLabel = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.green },
 
-		AvanteConflictIncoming = { bg = C.transparent and P.none or P.mantle, fg = P.blue },
-		AvanteConflictIncomingLabel = { bg = C.transparent and P.none or P.mantle, fg = P.blue },
+		AvanteConflictIncoming = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.blue },
+		AvanteConflictIncomingLabel = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.blue },
 
-		AvanteConflictAncestor = { bg = C.transparent and P.none or P.mantle, fg = P.teal },
-		AvanteConflictAncestorLabel = { bg = C.transparent and P.none or P.mantle, fg = P.teal },
+		AvanteConflictAncestor = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.teal },
+		AvanteConflictAncestorLabel = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.teal },
 
-		AvanteToBeDeleted = { bg = C.transparent and P.none or P.mantle, fg = P.red },
+		AvanteToBeDeleted = { bg = OPTS.transparent and CLRS.none or CLRS.mantle, fg = CLRS.red },
 
 		AvanteSidebarWinSeparator = { link = "WinSeparator" },
 

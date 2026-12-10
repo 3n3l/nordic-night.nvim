@@ -4,24 +4,24 @@ M.url = "https://github.com/saghen/blink.indent"
 
 function M.get()
 	return {
-		BlinkIndent = { fg = P.surface0 },
-		BlinkIndentScope = { fg = P.overlay2 },
+		BlinkIndent = { fg = CLRS.surface0 },
+		BlinkIndentScope = { fg = CLRS.overlay2 },
 
-		BlinkIndentRed = { fg = P.red },
-		BlinkIndentOrange = { fg = P.peach },
-		BlinkIndentYellow = { fg = P.yellow },
-		BlinkIndentGreen = { fg = P.green },
-		BlinkIndentCyan = { fg = P.sky },
-		BlinkIndentBlue = { fg = P.blue },
-		BlinkIndentViolet = { fg = P.mauve },
+		BlinkIndentRed = { fg = CLRS.red },
+		BlinkIndentOrange = { fg = CLRS.peach },
+		BlinkIndentYellow = { fg = CLRS.yellow },
+		BlinkIndentGreen = { fg = CLRS.green },
+		BlinkIndentCyan = { fg = CLRS.sky },
+		BlinkIndentBlue = { fg = CLRS.blue },
+		BlinkIndentViolet = { fg = CLRS.mauve },
 
-		BlinkIndentRedUnderline = { sp = P.red, style = { "underline" } },
-		BlinkIndentOrangeUnderline = { sp = P.peach, style = { "underline" } },
-		BlinkIndentYellowUnderline = { sp = P.yellow, style = { "underline" } },
-		BlinkIndentGreenUnderline = { sp = P.green, style = { "underline" } },
-		BlinkIndentCyanUnderline = { sp = P.sky, style = { "underline" } },
-		BlinkIndentBlueUnderline = { sp = P.blue, style = { "underline" } },
-		BlinkIndentVioletUnderline = { sp = P.mauve, style = { "underline" } },
+		BlinkIndentRedUnderline = { sp = CLRS.red, style = { "underline" } },
+		BlinkIndentOrangeUnderline = { sp = CLRS.peach, style = { "underline" } },
+		BlinkIndentYellowUnderline = { sp = CLRS.yellow, style = { "underline" } },
+		BlinkIndentGreenUnderline = { sp = CLRS.green, style = { "underline" } },
+		BlinkIndentCyanUnderline = { sp = CLRS.sky, style = { "underline" } },
+		BlinkIndentBlueUnderline = { sp = CLRS.blue, style = { "underline" } },
+		BlinkIndentVioletUnderline = { sp = CLRS.mauve, style = { "underline" } },
 	}
 end
 

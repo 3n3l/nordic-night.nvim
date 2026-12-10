@@ -5,15 +5,15 @@ M.url = "https://github.com/ggandor/leap.nvim"
 function M.get()
 	return {
 		LeapMatch = {
-			fg = C.transparent and P.pink or U.vary_color({ light = "#222222" }, U.brighten(P.green, 0.3)),
-			style = { "underline", "nocombine", C.transparent and "bold" or nil },
+			fg = OPTS.transparent and CLRS.pink or UTIL.vary_color({ light = "#222222" }, UTIL.brighten(CLRS.green, 0.3)),
+			style = { "underline", "nocombine", OPTS.transparent and "bold" or nil },
 		},
 		LeapLabel = {
-			fg = C.transparent and P.green or U.vary_color({ light = "#222222" }, P.base),
-			bg = C.transparent and P.none or U.vary_color({ light = U.brighten(P.red, 0.4) }, U.brighten(P.green, 0.3)),
-			style = { "nocombine", C.transparent and "bold" or nil },
+			fg = OPTS.transparent and CLRS.green or UTIL.vary_color({ light = "#222222" }, CLRS.base),
+			bg = OPTS.transparent and CLRS.none or UTIL.vary_color({ light = UTIL.brighten(CLRS.red, 0.4) }, UTIL.brighten(CLRS.green, 0.3)),
+			style = { "nocombine", OPTS.transparent and "bold" or nil },
 		},
-		LeapBackdrop = { fg = C.transparent and P.overlay0 or P.none },
+		LeapBackdrop = { fg = OPTS.transparent and CLRS.overlay0 or CLRS.none },
 	}
 end
 

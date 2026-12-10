@@ -4,14 +4,14 @@ M.url = "https://github.com/saghen/blink.pairs"
 
 function M.get()
 	return {
-		BlinkPairsRed = { fg = P.red },
-		BlinkPairsYellow = { fg = P.yellow },
-		BlinkPairsBlue = { fg = P.blue },
-		BlinkPairsOrange = { fg = P.peach },
-		BlinkPairsGreen = { fg = P.green },
-		BlinkPairsPurple = { fg = P.mauve },
-		BlinkPairsCyan = { fg = P.teal },
-		BlinkPairsUnmatched = { fg = P.red },
+		BlinkPairsRed = { fg = CLRS.red },
+		BlinkPairsYellow = { fg = CLRS.yellow },
+		BlinkPairsBlue = { fg = CLRS.blue },
+		BlinkPairsOrange = { fg = CLRS.peach },
+		BlinkPairsGreen = { fg = CLRS.green },
+		BlinkPairsPurple = { fg = CLRS.mauve },
+		BlinkPairsCyan = { fg = CLRS.teal },
+		BlinkPairsUnmatched = { fg = CLRS.red },
 		BlinkPairsMatchParen = { link = "MatchParen" },
 	}
 end

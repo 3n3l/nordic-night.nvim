@@ -4,8 +4,8 @@ M.url = "https://github.com/ThePrimeagen/harpoon"
 
 function M.get()
 	return {
-		HarpoonWindow = { fg = P.text, bg = C.transparent and P.none or P.base },
-		HarpoonBorder = { fg = P.blue },
+		HarpoonWindow = { fg = CLRS.text, bg = OPTS.transparent and CLRS.none or CLRS.base },
+		HarpoonBorder = { fg = CLRS.blue },
 	}
 end
 

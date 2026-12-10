@@ -96,9 +96,10 @@ function M.load(style)
 	-- Store the current style so that style will be applied when changing the background
 	M.options.background[vim.o.background] = M.options.style
 
-	C = M.options
-	P = require("mira.colors").setup()
-	U = require("mira.utils.colors")
+	-- Global values used by all following operations
+	OPTS = M.options
+	CLRS = require("mira.colors").setup()
+	UTIL = require("mira.utils.colors")
 
 	-- Reset highlight groups, set the name of the colorscheme
 	if vim.g.colors_name then vim.cmd("hi clear") end

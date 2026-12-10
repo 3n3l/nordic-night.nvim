@@ -2,27 +2,27 @@ local M = {}
 
 M.get = function()
 	local colors = {
-		["@variable"] = { fg = P.text, style = C.styles.variables or {} }, -- Any variable name that does not have another highlight.
-		["@variable.builtin"] = { fg = P.red, style = C.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
-		["@variable.parameter"] = { fg = P.maroon, style = C.styles.variables or {} }, -- For parameters of a function.
-		["@variable.member"] = { fg = P.lavender }, -- For fields.
+		["@variable"] = { fg = CLRS.text, style = OPTS.styles.variables or {} }, -- Any variable name that does not have another highlight.
+		["@variable.builtin"] = { fg = CLRS.red, style = OPTS.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
+		["@variable.parameter"] = { fg = CLRS.maroon, style = OPTS.styles.variables or {} }, -- For parameters of a function.
+		["@variable.member"] = { fg = CLRS.lavender }, -- For fields.
 
 		["@constant"] = { link = "Constant" }, -- For constants
-		["@constant.builtin"] = { fg = P.peach, style = C.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
+		["@constant.builtin"] = { fg = CLRS.peach, style = OPTS.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
 		["@constant.macro"] = { link = "Macro" }, -- For constants that are defined by macros: NULL in P.
 
-		["@module"] = { fg = P.yellow, style = C.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
+		["@module"] = { fg = CLRS.yellow, style = OPTS.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
 		["@label"] = { link = "Label" }, -- For labels: label: in C and :label: in Lua.
 
 		-- Literals
 		["@string"] = { link = "String" }, -- For strings.
-		["@string.documentation"] = { fg = P.teal, style = C.styles.strings or {} }, -- For strings documenting code (e.g. Python docstrings).
-		["@string.regexp"] = { fg = P.pink, style = C.styles.strings or {} }, -- For regexes.
-		["@string.escape"] = { fg = P.pink, style = C.styles.strings or {} }, -- For escape characters within a string.
+		["@string.documentation"] = { fg = CLRS.teal, style = OPTS.styles.strings or {} }, -- For strings documenting code (e.g. Python docstrings).
+		["@string.regexp"] = { fg = CLRS.pink, style = OPTS.styles.strings or {} }, -- For regexes.
+		["@string.escape"] = { fg = CLRS.pink, style = OPTS.styles.strings or {} }, -- For escape characters within a string.
 		["@string.special"] = { link = "Special" }, -- other special strings (e.g. dates)
 		["@string.special.path"] = { link = "Special" }, -- filenames
-		["@string.special.symbol"] = { fg = P.flamingo }, -- symbols or atoms
-		["@string.special.url"] = { fg = P.blue, style = { "italic", "underline" } }, -- urls, links and emails
+		["@string.special.symbol"] = { fg = CLRS.flamingo }, -- symbols or atoms
+		["@string.special.url"] = { fg = CLRS.blue, style = { "italic", "underline" } }, -- urls, links and emails
 		["@punctuation.delimiter.regex"] = { link = "@string.regexp" },
 
 		["@character"] = { link = "Character" }, -- character literals
@@ -34,22 +34,22 @@ M.get = function()
 
 		-- Types
 		["@type"] = { link = "Type" }, -- For types.
-		["@type.builtin"] = { fg = P.mauve, style = C.styles.types or {} }, -- For builtin types.
+		["@type.builtin"] = { fg = CLRS.mauve, style = OPTS.styles.types or {} }, -- For builtin types.
 		["@type.definition"] = { link = "Type" }, -- type definitions (e.g. `typedef` in C)
 
 		["@attribute"] = { link = "Constant" }, -- attribute annotations (e.g. Python decorators)
-		["@property"] = { fg = P.lavender, style = C.styles.properties or {} }, -- For fields, like accessing `bar` property on `foo.bar`. Overriden later for data languages and CSS.
+		["@property"] = { fg = CLRS.lavender, style = OPTS.styles.properties or {} }, -- For fields, like accessing `bar` property on `foo.bar`. Overriden later for data languages and CSS.
 
 		-- Functions
 		["@function"] = { link = "Function" }, -- For function (calls and definitions).
-		["@function.builtin"] = { fg = P.peach, style = C.styles.functions or {} }, -- For builtin functions: table.insert in Lua.
+		["@function.builtin"] = { fg = CLRS.peach, style = OPTS.styles.functions or {} }, -- For builtin functions: table.insert in Lua.
 		["@function.call"] = { link = "Function" }, -- function calls
-		["@function.macro"] = { fg = P.pink, style = C.styles.functions or {} }, -- For macro defined functions (calls and definitions): each macro_rules in Rust.
+		["@function.macro"] = { fg = CLRS.pink, style = OPTS.styles.functions or {} }, -- For macro defined functions (calls and definitions): each macro_rules in Rust.
 
 		["@function.method"] = { link = "Function" }, -- For method definitions.
 		["@function.method.call"] = { link = "Function" }, -- For method calls.
 
-		["@constructor"] = { fg = P.yellow }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
+		["@constructor"] = { fg = CLRS.yellow }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
 		["@operator"] = { link = "Operator" }, -- For any operator: +, but also -> and * in P.
 
 		-- Keywords
@@ -57,11 +57,11 @@ M.get = function()
 		["@keyword.modifier"] = { link = "Keyword" }, -- For keywords modifying other constructs (e.g. `const`, `static`, `public`)
 		["@keyword.type"] = { link = "Keyword" }, -- For keywords describing composite types (e.g. `struct`, `enum`)
 		["@keyword.coroutine"] = { link = "Keyword" }, -- For keywords related to coroutines (e.g. `go` in Go, `async/await` in Python)
-		["@keyword.function"] = { fg = P.mauve, style = C.styles.keywords or {} }, -- For keywords used to define a function.
-		["@keyword.operator"] = { fg = P.mauve, style = C.styles.keywords or {} }, -- For new keyword operator
+		["@keyword.function"] = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, -- For keywords used to define a function.
+		["@keyword.operator"] = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, -- For new keyword operator
 		["@keyword.import"] = { link = "Include" }, -- For includes: #include in C, use or extern crate in Rust, or require in Lua.
 		["@keyword.repeat"] = { link = "Repeat" }, -- For keywords related to loops.
-		["@keyword.return"] = { fg = P.mauve, style = C.styles.keywords or {} },
+		["@keyword.return"] = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} },
 		["@keyword.debug"] = { link = "Exception" }, -- For keywords related to debugging
 		["@keyword.exception"] = { link = "Exception" }, -- For exception related keywords.
 
@@ -71,47 +71,47 @@ M.get = function()
 		["@keyword.directive"] = { link = "PreProc" }, -- various preprocessor directives & shebangs
 		["@keyword.directive.define"] = { link = "Define" }, -- preprocessor definition directives
 		-- JS & derivative
-		["@keyword.export"] = { fg = P.mauve, style = C.styles.keywords },
+		["@keyword.export"] = { fg = CLRS.mauve, style = OPTS.styles.keywords },
 
 		-- Punctuation
 		["@punctuation.delimiter"] = { link = "Delimiter" }, -- For delimiters (e.g. `;` / `.` / `,`).
-		["@punctuation.bracket"] = { fg = P.overlay2 }, -- For brackets and parenthesis.
+		["@punctuation.bracket"] = { fg = CLRS.overlay2 }, -- For brackets and parenthesis.
 		["@punctuation.special"] = { link = "Special" }, -- For special punctuation that does not fall in the categories before (e.g. `{}` in string interpolation).
 
 		-- Comment
 		["@comment"] = { link = "Comment" },
 		["@comment.documentation"] = { link = "Comment" }, -- For comments documenting code
 
-		["@comment.error"] = { fg = P.base, bg = P.red },
-		["@comment.warning"] = { fg = P.base, bg = P.yellow },
-		["@comment.hint"] = { fg = P.base, bg = P.blue },
-		["@comment.todo"] = { fg = P.base, bg = P.flamingo },
-		["@comment.note"] = { fg = P.base, bg = P.rosewater },
+		["@comment.error"] = { fg = CLRS.base, bg = CLRS.red },
+		["@comment.warning"] = { fg = CLRS.base, bg = CLRS.yellow },
+		["@comment.hint"] = { fg = CLRS.base, bg = CLRS.blue },
+		["@comment.todo"] = { fg = CLRS.base, bg = CLRS.flamingo },
+		["@comment.note"] = { fg = CLRS.base, bg = CLRS.rosewater },
 
 		-- Markup
-		["@markup"] = { fg = P.text }, -- For strings considerated text in a markup language.
-		["@markup.strong"] = { fg = P.red, style = { "bold" } }, -- bold
-		["@markup.italic"] = { fg = P.red, style = { "italic" } }, -- italic
-		["@markup.strikethrough"] = { fg = P.text, style = { "strikethrough" } }, -- strikethrough text
+		["@markup"] = { fg = CLRS.text }, -- For strings considerated text in a markup language.
+		["@markup.strong"] = { fg = CLRS.red, style = { "bold" } }, -- bold
+		["@markup.italic"] = { fg = CLRS.red, style = { "italic" } }, -- italic
+		["@markup.strikethrough"] = { fg = CLRS.text, style = { "strikethrough" } }, -- strikethrough text
 		["@markup.underline"] = { link = "Underlined" }, -- underlined text
 
-		["@markup.heading"] = { fg = P.blue }, -- titles like: # Example
+		["@markup.heading"] = { fg = CLRS.blue }, -- titles like: # Example
 		["@markup.heading.markdown"] = { style = { "bold" } }, -- bold headings in markdown, but not in HTML or other markup
 
-		["@markup.math"] = { fg = P.blue }, -- math environments (e.g. `$ ... $` in LaTeX)
-		["@markup.quote"] = { fg = P.pink }, -- block quotes
-		["@markup.environment"] = { fg = P.pink }, -- text environments of markup languages
-		["@markup.environment.name"] = { fg = P.blue }, -- text indicating the type of an environment
+		["@markup.math"] = { fg = CLRS.blue }, -- math environments (e.g. `$ ... $` in LaTeX)
+		["@markup.quote"] = { fg = CLRS.pink }, -- block quotes
+		["@markup.environment"] = { fg = CLRS.pink }, -- text environments of markup languages
+		["@markup.environment.name"] = { fg = CLRS.blue }, -- text indicating the type of an environment
 
-		["@markup.link"] = { fg = P.lavender }, -- text references, footnotes, citations, etc.
-		["@markup.link.label"] = { fg = P.lavender }, -- link, reference descriptions
-		["@markup.link.url"] = { fg = P.blue, style = { "italic", "underline" } }, -- urls, links and emails
+		["@markup.link"] = { fg = CLRS.lavender }, -- text references, footnotes, citations, etc.
+		["@markup.link.label"] = { fg = CLRS.lavender }, -- link, reference descriptions
+		["@markup.link.url"] = { fg = CLRS.blue, style = { "italic", "underline" } }, -- urls, links and emails
 
-		["@markup.raw"] = { fg = P.green }, -- used for inline code in markdown and for doc in python (""")
+		["@markup.raw"] = { fg = CLRS.green }, -- used for inline code in markdown and for doc in python (""")
 
-		["@markup.list"] = { fg = P.teal },
-		["@markup.list.checked"] = { fg = P.green }, -- todo notes
-		["@markup.list.unchecked"] = { fg = P.overlay1 }, -- todo notes
+		["@markup.list"] = { fg = CLRS.teal },
+		["@markup.list.checked"] = { fg = CLRS.green }, -- todo notes
+		["@markup.list.unchecked"] = { fg = CLRS.overlay1 }, -- todo notes
 
 		-- Diff
 		["@diff.plus"] = { link = "diffAdded" }, -- added text (for diff files)
@@ -119,10 +119,10 @@ M.get = function()
 		["@diff.delta"] = { link = "diffChanged" }, -- deleted text (for diff files)
 
 		-- Tags
-		["@tag"] = { fg = P.blue }, -- Tags like HTML tag names.
-		["@tag.builtin"] = { fg = P.blue }, -- JSX tag names.
-		["@tag.attribute"] = { fg = P.yellow, style = C.styles.miscs or { "italic" } }, -- XML/HTML attributes (foo in foo="bar").
-		["@tag.delimiter"] = { fg = P.teal }, -- Tag delimiter like < > /
+		["@tag"] = { fg = CLRS.blue }, -- Tags like HTML tag names.
+		["@tag.builtin"] = { fg = CLRS.blue }, -- JSX tag names.
+		["@tag.attribute"] = { fg = CLRS.yellow, style = OPTS.styles.miscs or { "italic" } }, -- XML/HTML attributes (foo in foo="bar").
+		["@tag.delimiter"] = { fg = CLRS.teal }, -- Tag delimiter like < > /
 
 		-- Misc
 		["@error"] = { link = "Error" },
@@ -130,8 +130,8 @@ M.get = function()
 		-- Language specific:
 
 		-- Bash
-		["@function.builtin.bash"] = { fg = P.red, style = C.styles.miscs or { "italic" } },
-		["@variable.parameter.bash"] = { fg = P.green },
+		["@function.builtin.bash"] = { fg = CLRS.red, style = OPTS.styles.miscs or { "italic" } },
+		["@variable.parameter.bash"] = { fg = CLRS.green },
 
 		-- markdown
 		["@markup.heading.1.markdown"] = { link = "rainbow1" },
@@ -151,55 +151,55 @@ M.get = function()
 		["@markup.heading.6.html"] = { link = "@markup" },
 
 		-- Java
-		["@constant.java"] = { fg = P.teal },
+		["@constant.java"] = { fg = CLRS.teal },
 
 		-- CSS
-		["@property.css"] = { fg = P.blue },
-		["@property.scss"] = { fg = P.blue },
-		["@property.id.css"] = { fg = P.yellow },
-		["@property.class.css"] = { fg = P.yellow },
-		["@type.css"] = { fg = P.lavender },
-		["@type.tag.css"] = { fg = P.blue },
-		["@string.plain.css"] = { fg = P.text },
-		["@number.css"] = { fg = P.peach },
+		["@property.css"] = { fg = CLRS.blue },
+		["@property.scss"] = { fg = CLRS.blue },
+		["@property.id.css"] = { fg = CLRS.yellow },
+		["@property.class.css"] = { fg = CLRS.yellow },
+		["@type.css"] = { fg = CLRS.lavender },
+		["@type.tag.css"] = { fg = CLRS.blue },
+		["@string.plain.css"] = { fg = CLRS.text },
+		["@number.css"] = { fg = CLRS.peach },
 		["@keyword.directive.css"] = { link = "Keyword" }, -- CSS at-rules: https://developer.mozilla.org/en-US/docs/Web/CSS/At-rule.
 
 		-- HTML
-		["@string.special.url.html"] = { fg = P.green }, -- Links in href, src attributes.
-		["@markup.link.label.html"] = { fg = P.text }, -- Text between <a></a> tags.
-		["@character.special.html"] = { fg = P.red }, -- Symbols such as &nbsp;.
+		["@string.special.url.html"] = { fg = CLRS.green }, -- Links in href, src attributes.
+		["@markup.link.label.html"] = { fg = CLRS.text }, -- Text between <a></a> tags.
+		["@character.special.html"] = { fg = CLRS.red }, -- Symbols such as &nbsp;.
 
 		-- Lua
 		["@constructor.lua"] = { link = "@punctuation.bracket" }, -- For constructor calls and definitions: = { } in Lua.
 
 		-- Python
-		["@constructor.python"] = { fg = P.sky }, -- __init__(), __new__().
+		["@constructor.python"] = { fg = CLRS.sky }, -- __init__(), __new__().
 
 		-- YAML
-		["@label.yaml"] = { fg = P.yellow }, -- Anchor and alias names.
+		["@label.yaml"] = { fg = CLRS.yellow }, -- Anchor and alias names.
 
 		-- Ruby
-		["@string.special.symbol.ruby"] = { fg = P.flamingo },
+		["@string.special.symbol.ruby"] = { fg = CLRS.flamingo },
 
 		-- PHP
 		["@function.method.php"] = { link = "Function" },
 		["@function.method.call.php"] = { link = "Function" },
 
 		-- C/CPP
-		["@keyword.import.c"] = { fg = P.yellow },
-		["@keyword.import.cpp"] = { fg = P.yellow },
+		["@keyword.import.c"] = { fg = CLRS.yellow },
+		["@keyword.import.cpp"] = { fg = CLRS.yellow },
 
 		-- C#
-		["@attribute.c_sharp"] = { fg = P.yellow },
+		["@attribute.c_sharp"] = { fg = CLRS.yellow },
 
 		-- gitcommit
-		["@comment.warning.gitcommit"] = { fg = P.yellow },
+		["@comment.warning.gitcommit"] = { fg = CLRS.yellow },
 
 		-- gitignore
-		["@string.special.path.gitignore"] = { fg = P.text },
+		["@string.special.path.gitignore"] = { fg = CLRS.text },
 
 		-- Misc
-		gitcommitSummary = { fg = P.rosewater, style = C.styles.miscs or { "italic" } },
+		gitcommitSummary = { fg = CLRS.rosewater, style = OPTS.styles.miscs or { "italic" } },
 		zshKSHFunction = { link = "Function" },
 	}
 

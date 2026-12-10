@@ -4,9 +4,9 @@ M.url = "https://github.com/nvim-telekasten/telekasten.nvim"
 
 function M.get()
 	return {
-		tkLink = { fg = P.blue },
-		tkBrackets = { fg = P.pink },
-		tkTag = { fg = P.sky },
+		tkLink = { fg = CLRS.blue },
+		tkBrackets = { fg = CLRS.pink },
+		tkTag = { fg = CLRS.sky },
 	}
 end
 

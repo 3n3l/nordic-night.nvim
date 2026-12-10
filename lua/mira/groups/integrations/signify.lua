@@ -4,9 +4,9 @@ M.url = "https://github.com/mhinz/vim-signify"
 
 function M.get()
 	return {
-		SignifySignAdd = { fg = P.green },
-		SignifySignChange = { fg = P.yellow },
-		SignifySignDelete = { fg = P.red },
+		SignifySignAdd = { fg = CLRS.green },
+		SignifySignChange = { fg = CLRS.yellow },
+		SignifySignDelete = { fg = CLRS.red },
 	}
 end
 

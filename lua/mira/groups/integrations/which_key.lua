@@ -7,10 +7,10 @@ function M.get()
 		WhichKey = { link = "NormalFloat" },
 		WhichKeyBorder = { link = "FloatBorder" },
 
-		WhichKeyGroup = { fg = P.blue },
-		WhichKeySeparator = { fg = P.overlay0 },
-		WhichKeyDesc = { fg = P.pink },
-		WhichKeyValue = { fg = P.overlay0 },
+		WhichKeyGroup = { fg = CLRS.blue },
+		WhichKeySeparator = { fg = CLRS.overlay0 },
+		WhichKeyDesc = { fg = CLRS.pink },
+		WhichKeyValue = { fg = CLRS.overlay0 },
 	}
 end
 

@@ -7,12 +7,12 @@ function M.get()
 		-- These groups are for the coc.nvim, see ":h coc-highlights"
 		-- Custom popup menu since coc v0.0.82
 		CocMenuSel = { link = "PmenuSel" },
-		CocPumSearch = { fg = P.sky, style = { "bold" } },
+		CocPumSearch = { fg = CLRS.sky, style = { "bold" } },
 
 		-- Inlay hints
 		CocInlayHint = {
 			-- fg of `Comment`
-			fg = P.overlay0,
+			fg = CLRS.overlay0,
 			style = { "italic" },
 		},
 	}

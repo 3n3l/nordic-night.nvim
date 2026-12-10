@@ -4,7 +4,7 @@ M.url = "https://github.com/DanilaMihailov/beacon.nvim"
 
 function M.get()
 	return {
-		Beacon = { bg = P.blue },
+		Beacon = { bg = CLRS.blue },
 	}
 end
 

@@ -2,38 +2,38 @@ local M = {}
 
 M.get = function()
 	return {
-		Comment = { fg = P.overlay2, style = C.styles.comments }, -- just comments
+		Comment = { fg = CLRS.overlay2, style = OPTS.styles.comments }, -- just comments
 		SpecialComment = { link = "Special" }, -- special things inside a comment
-		Constant = { fg = P.peach }, -- (preferred) any constant
-		String = { fg = P.green, style = C.styles.strings or {} }, -- a string constant: "this is a string"
-		Character = { fg = P.teal }, --  a character constant: 'c', '\n'
-		Number = { fg = P.peach, style = C.styles.numbers or {} }, --   a number constant: 234, 0xff
+		Constant = { fg = CLRS.peach }, -- (preferred) any constant
+		String = { fg = CLRS.green, style = OPTS.styles.strings or {} }, -- a string constant: "this is a string"
+		Character = { fg = CLRS.teal }, --  a character constant: 'c', '\n'
+		Number = { fg = CLRS.peach, style = OPTS.styles.numbers or {} }, --   a number constant: 234, 0xff
 		Float = { link = "Number" }, --    a floating point constant: 2.3e10
-		Boolean = { fg = P.peach, style = C.styles.booleans or {} }, --  a boolean constant: TRUE, false
-		Identifier = { fg = P.flamingo, style = C.styles.variables or {} }, -- (preferred) any variable name
-		Function = { fg = P.blue, style = C.styles.functions or {} }, -- function name (also: methods for classes)
-		Statement = { fg = P.mauve }, -- (preferred) any statement
-		Conditional = { fg = P.mauve, style = C.styles.conditionals or {} }, --  if, then, else, endif, switch, etc.
-		Repeat = { fg = P.mauve, style = C.styles.loops or {} }, --   for, do, while, etc.
-		Label = { fg = P.sapphire }, --    case, default, etc.
-		Operator = { fg = P.sky, style = C.styles.operators or {} }, -- "sizeof", "+", "*", etc.
-		Keyword = { fg = P.mauve, style = C.styles.keywords or {} }, --  any other keyword
-		Exception = { fg = P.mauve, style = C.styles.keywords or {} }, --  try, catch, throw
+		Boolean = { fg = CLRS.peach, style = OPTS.styles.booleans or {} }, --  a boolean constant: TRUE, false
+		Identifier = { fg = CLRS.flamingo, style = OPTS.styles.variables or {} }, -- (preferred) any variable name
+		Function = { fg = CLRS.blue, style = OPTS.styles.functions or {} }, -- function name (also: methods for classes)
+		Statement = { fg = CLRS.mauve }, -- (preferred) any statement
+		Conditional = { fg = CLRS.mauve, style = OPTS.styles.conditionals or {} }, --  if, then, else, endif, switch, etc.
+		Repeat = { fg = CLRS.mauve, style = OPTS.styles.loops or {} }, --   for, do, while, etc.
+		Label = { fg = CLRS.sapphire }, --    case, default, etc.
+		Operator = { fg = CLRS.sky, style = OPTS.styles.operators or {} }, -- "sizeof", "+", "*", etc.
+		Keyword = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, --  any other keyword
+		Exception = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, --  try, catch, throw
 
-		PreProc = { fg = P.pink }, -- (preferred) generic Preprocessor
-		Include = { fg = P.mauve, style = C.styles.keywords or {} }, --  preprocessor #include
+		PreProc = { fg = CLRS.pink }, -- (preferred) generic Preprocessor
+		Include = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, --  preprocessor #include
 		Define = { link = "PreProc" }, -- preprocessor #define
-		Macro = { fg = P.mauve }, -- same as Define
+		Macro = { fg = CLRS.mauve }, -- same as Define
 		PreCondit = { link = "PreProc" }, -- preprocessor #if, #else, #endif, etc.
 
-		StorageClass = { fg = P.yellow }, -- static, register, volatile, etc.
-		Structure = { fg = P.yellow }, --  struct, union, enum, etc.
-		Special = { fg = P.pink }, -- (preferred) any special symbol
-		Type = { fg = P.yellow, style = C.styles.types or {} }, -- (preferred) int, long, char, etc.
+		StorageClass = { fg = CLRS.yellow }, -- static, register, volatile, etc.
+		Structure = { fg = CLRS.yellow }, --  struct, union, enum, etc.
+		Special = { fg = CLRS.pink }, -- (preferred) any special symbol
+		Type = { fg = CLRS.yellow, style = OPTS.styles.types or {} }, -- (preferred) int, long, char, etc.
 		Typedef = { link = "Type" }, --  A typedef
 		SpecialChar = { link = "Special" }, -- special character in a constant
-		Tag = { fg = P.lavender, style = { "bold" } }, -- you can use CTRL-] on this
-		Delimiter = { fg = P.overlay2 }, -- character that needs attention
+		Tag = { fg = CLRS.lavender, style = { "bold" } }, -- you can use CTRL-] on this
+		Delimiter = { fg = CLRS.overlay2 }, -- character that needs attention
 		Debug = { link = "Special" }, -- debugging statements
 
 		Underlined = { style = { "underline" } }, -- (preferred) text that stands out, HTML links
@@ -42,80 +42,80 @@ M.get = function()
 		-- ("Ignore", below, may be invisible...)
 		-- Ignore = { }, -- (preferred) left blank, hidden  |hl-Ignore|
 
-		Error = { fg = P.red }, -- (preferred) any erroneous construct
-		Todo = { bg = P.flamingo, fg = P.base, style = { "bold" } }, -- (preferred) anything that needs extra attention; mostly the keywords TODO FIXME and XXX
-		qfLineNr = { fg = P.yellow },
-		qfFileName = { fg = P.blue },
-		htmlH1 = { fg = P.pink, style = { "bold" } },
-		htmlH2 = { fg = P.blue, style = { "bold" } },
+		Error = { fg = CLRS.red }, -- (preferred) any erroneous construct
+		Todo = { bg = CLRS.flamingo, fg = CLRS.base, style = { "bold" } }, -- (preferred) anything that needs extra attention; mostly the keywords TODO FIXME and XXX
+		qfLineNr = { fg = CLRS.yellow },
+		qfFileName = { fg = CLRS.blue },
+		htmlH1 = { fg = CLRS.pink, style = { "bold" } },
+		htmlH2 = { fg = CLRS.blue, style = { "bold" } },
 		-- mkdHeading = { fg = P.peach, style = { "bold" } },
 		-- mkdCode = { bg = P.terminal_black, fg = P.text },
-		mkdCodeDelimiter = { bg = P.base, fg = P.text },
-		mkdCodeStart = { fg = P.flamingo, style = { "bold" } },
-		mkdCodeEnd = { fg = P.flamingo, style = { "bold" } },
+		mkdCodeDelimiter = { bg = CLRS.base, fg = CLRS.text },
+		mkdCodeStart = { fg = CLRS.flamingo, style = { "bold" } },
+		mkdCodeEnd = { fg = CLRS.flamingo, style = { "bold" } },
 		-- mkdLink = { fg = P.blue, style = { "underline" } },
 
 		-- debugging
-		debugPC = { bg = C.transparent and P.none or P.crust }, -- used for highlighting the current line in terminal-debug
-		debugBreakpoint = { bg = P.base, fg = P.overlay0 }, -- used for breakpoint colors in terminal-debug
+		debugPC = { bg = OPTS.transparent and CLRS.none or CLRS.crust }, -- used for highlighting the current line in terminal-debug
+		debugBreakpoint = { bg = CLRS.base, fg = CLRS.overlay0 }, -- used for breakpoint colors in terminal-debug
 		-- illuminate
-		illuminatedWord = { bg = P.surface1 },
-		illuminatedCurWord = { bg = P.surface1 },
+		illuminatedWord = { bg = CLRS.surface1 },
+		illuminatedCurWord = { bg = CLRS.surface1 },
 		-- diff
-		Added = { fg = P.green },
-		Changed = { fg = P.blue },
-		diffAdded = { fg = P.green },
-		diffRemoved = { fg = P.red },
-		diffChanged = { fg = P.blue },
-		diffOldFile = { fg = P.yellow },
-		diffNewFile = { fg = P.peach },
-		diffFile = { fg = P.blue },
-		diffLine = { fg = P.overlay0 },
-		diffIndexLine = { fg = P.teal },
-		DiffAdd = { bg = U.blend(P.green, P.base, 0.18) }, -- diff mode: Added line |diff.txt|
-		DiffChange = { bg = U.blend(P.blue, P.base, 0.07) }, -- diff mode: Changed line |diff.txt|
-		DiffDelete = { bg = U.blend(P.red, P.base, 0.18) }, -- diff mode: Deleted line |diff.txt|
-		DiffText = { bg = U.blend(P.blue, P.base, 0.30) }, -- diff mode: Changed text within a changed line |diff.txt|
+		Added = { fg = CLRS.green },
+		Changed = { fg = CLRS.blue },
+		diffAdded = { fg = CLRS.green },
+		diffRemoved = { fg = CLRS.red },
+		diffChanged = { fg = CLRS.blue },
+		diffOldFile = { fg = CLRS.yellow },
+		diffNewFile = { fg = CLRS.peach },
+		diffFile = { fg = CLRS.blue },
+		diffLine = { fg = CLRS.overlay0 },
+		diffIndexLine = { fg = CLRS.teal },
+		DiffAdd = { bg = UTIL.blend(CLRS.green, CLRS.base, 0.18) }, -- diff mode: Added line |diff.txt|
+		DiffChange = { bg = UTIL.blend(CLRS.blue, CLRS.base, 0.07) }, -- diff mode: Changed line |diff.txt|
+		DiffDelete = { bg = UTIL.blend(CLRS.red, CLRS.base, 0.18) }, -- diff mode: Deleted line |diff.txt|
+		DiffText = { bg = UTIL.blend(CLRS.blue, CLRS.base, 0.30) }, -- diff mode: Changed text within a changed line |diff.txt|
 		-- NeoVim
-		healthError = { fg = P.red },
-		healthSuccess = { fg = P.teal },
-		healthWarning = { fg = P.yellow },
+		healthError = { fg = CLRS.red },
+		healthSuccess = { fg = CLRS.teal },
+		healthWarning = { fg = CLRS.yellow },
 		-- misc
 
 		-- glyphs
-		GlyphPalette1 = { fg = P.red },
-		GlyphPalette2 = { fg = P.teal },
-		GlyphPalette3 = { fg = P.yellow },
-		GlyphPalette4 = { fg = P.blue },
-		GlyphPalette6 = { fg = P.teal },
-		GlyphPalette7 = { fg = P.text },
-		GlyphPalette9 = { fg = P.red },
+		GlyphPalette1 = { fg = CLRS.red },
+		GlyphPalette2 = { fg = CLRS.teal },
+		GlyphPalette3 = { fg = CLRS.yellow },
+		GlyphPalette4 = { fg = CLRS.blue },
+		GlyphPalette6 = { fg = CLRS.teal },
+		GlyphPalette7 = { fg = CLRS.text },
+		GlyphPalette9 = { fg = CLRS.red },
 
 		-- rainbow
-		rainbow1 = { fg = P.red },
-		rainbow2 = { fg = P.peach },
-		rainbow3 = { fg = P.yellow },
-		rainbow4 = { fg = P.green },
-		rainbow5 = { fg = P.sapphire },
-		rainbow6 = { fg = P.lavender },
+		rainbow1 = { fg = CLRS.red },
+		rainbow2 = { fg = CLRS.peach },
+		rainbow3 = { fg = CLRS.yellow },
+		rainbow4 = { fg = CLRS.green },
+		rainbow5 = { fg = CLRS.sapphire },
+		rainbow6 = { fg = CLRS.lavender },
 
 		-- csv
-		csvCol0 = { fg = P.red },
-		csvCol1 = { fg = P.peach },
-		csvCol2 = { fg = P.yellow },
-		csvCol3 = { fg = P.green },
-		csvCol4 = { fg = P.sky },
-		csvCol5 = { fg = P.blue },
-		csvCol6 = { fg = P.lavender },
-		csvCol7 = { fg = P.mauve },
-		csvCol8 = { fg = P.pink },
+		csvCol0 = { fg = CLRS.red },
+		csvCol1 = { fg = CLRS.peach },
+		csvCol2 = { fg = CLRS.yellow },
+		csvCol3 = { fg = CLRS.green },
+		csvCol4 = { fg = CLRS.sky },
+		csvCol5 = { fg = CLRS.blue },
+		csvCol6 = { fg = CLRS.lavender },
+		csvCol7 = { fg = CLRS.mauve },
+		csvCol8 = { fg = CLRS.pink },
 		escCsvCol0 = { link = "csvCol0" },
 
 		-- markdown
-		markdownHeadingDelimiter = { fg = P.peach, style = { "bold" } },
-		markdownCode = { fg = P.flamingo },
-		markdownCodeBlock = { fg = P.flamingo },
-		markdownLinkText = { fg = P.blue, style = { "underline" } },
+		markdownHeadingDelimiter = { fg = CLRS.peach, style = { "bold" } },
+		markdownCode = { fg = CLRS.flamingo },
+		markdownCodeBlock = { fg = CLRS.flamingo },
+		markdownLinkText = { fg = CLRS.blue, style = { "underline" } },
 		markdownH1 = { link = "rainbow1" },
 		markdownH2 = { link = "rainbow2" },
 		markdownH3 = { link = "rainbow3" },

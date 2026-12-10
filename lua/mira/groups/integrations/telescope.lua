@@ -10,14 +10,14 @@ function M.get()
 		TelescopePromptNormal = { link = "TelescopeNormal" },
 		TelescopeResultsNormal = { link = "TelescopeNormal" },
 		TelescopeTitle = { link = "FloatTitle" },
-		TelescopeSelectionCaret = { fg = P.flamingo, bg = P.surface0 },
+		TelescopeSelectionCaret = { fg = CLRS.flamingo, bg = CLRS.surface0 },
 		TelescopeSelection = {
-			fg = P.flamingo,
-			bg = P.surface0,
+			fg = CLRS.flamingo,
+			bg = CLRS.surface0,
 			style = { "bold" },
 		},
-		TelescopeMatching = { fg = P.blue },
-		TelescopePromptPrefix = { fg = P.flamingo },
+		TelescopeMatching = { fg = CLRS.blue },
+		TelescopePromptPrefix = { fg = CLRS.flamingo },
 	}
 
 	-- -- TODO: replace this with a hardcoded style later on

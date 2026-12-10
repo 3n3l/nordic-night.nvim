@@ -7,25 +7,25 @@ M.url = "https://github.com/MeanderingProgrammer/render-markdown.nvim"
 
 function M.get()
 	local groups = {
-		RenderMarkdownCode = { bg = P.mantle },
-		RenderMarkdownCodeInline = { bg = P.surface0 },
-		RenderMarkdownBullet = { fg = P.sky },
-		RenderMarkdownTableHead = { fg = P.blue },
-		RenderMarkdownTableRow = { fg = P.lavender },
-		RenderMarkdownSuccess = { fg = P.green },
-		RenderMarkdownInfo = { fg = P.sky },
-		RenderMarkdownHint = { fg = P.teal },
-		RenderMarkdownWarn = { fg = P.yellow },
-		RenderMarkdownError = { fg = P.red },
+		RenderMarkdownCode = { bg = CLRS.mantle },
+		RenderMarkdownCodeInline = { bg = CLRS.surface0 },
+		RenderMarkdownBullet = { fg = CLRS.sky },
+		RenderMarkdownTableHead = { fg = CLRS.blue },
+		RenderMarkdownTableRow = { fg = CLRS.lavender },
+		RenderMarkdownSuccess = { fg = CLRS.green },
+		RenderMarkdownInfo = { fg = CLRS.sky },
+		RenderMarkdownHint = { fg = CLRS.teal },
+		RenderMarkdownWarn = { fg = CLRS.yellow },
+		RenderMarkdownError = { fg = CLRS.red },
 	}
 
 	local syntax = require("mira.groups.syntax").get()
-	local darkening_percentage = C.transparent and U.vary_color({ light = 0.15 }, 0.28) or 0.095
+	local darkening_percentage = OPTS.transparent and UTIL.vary_color({ light = 0.15 }, 0.28) or 0.095
 
 	for i = 1, 6 do
 		local color = syntax["rainbow" .. i].fg
 		groups["RenderMarkdownH" .. i] = { fg = color }
-		groups["RenderMarkdownH" .. i .. "Bg"] = { bg = U.darken(color, darkening_percentage, P.base) }
+		groups["RenderMarkdownH" .. i .. "Bg"] = { bg = UTIL.darken(color, darkening_percentage, CLRS.base) }
 	end
 
 	return groups

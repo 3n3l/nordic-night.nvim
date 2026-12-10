@@ -4,8 +4,8 @@ M.url = "https://github.com/stevearc/aerial.nvim"
 
 function M.get()
 	return {
-		AerialLine = { fg = P.yellow, bg = P.none },
-		AerialGuide = { fg = P.overlay2 },
+		AerialLine = { fg = CLRS.yellow, bg = CLRS.none },
+		AerialGuide = { fg = CLRS.overlay2 },
 		AerialBooleanIcon = { link = "@boolean" },
 		AerialClassIcon = { link = "@type" },
 		AerialConstantIcon = { link = "@constant" },

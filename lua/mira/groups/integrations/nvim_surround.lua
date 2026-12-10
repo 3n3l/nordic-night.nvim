@@ -4,7 +4,7 @@ M.url = "https://github.com/kylechui/nvim-surround"
 
 function M.get()
 	return {
-		NvimSurroundHighlight = { sp = P.peach, style = { "underline" } },
+		NvimSurroundHighlight = { sp = CLRS.peach, style = { "underline" } },
 	}
 end
 

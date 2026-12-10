@@ -4,8 +4,8 @@ M.url = "https://github.com/justinmk/vim-sneak"
 
 function M.get()
 	return {
-		Sneak = { fg = P.overlay2, bg = P.pink },
-		SneakScope = { bg = P.text },
+		Sneak = { fg = CLRS.overlay2, bg = CLRS.pink },
+		SneakScope = { bg = CLRS.text },
 	}
 end
 

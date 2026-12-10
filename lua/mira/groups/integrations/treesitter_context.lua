@@ -5,18 +5,18 @@ M.url = "https://github.com/nvim-treesitter/nvim-treesitter-context"
 function M.get()
 	return {
 		TreesitterContext = {
-			fg = P.text,
-			bg = C.transparent and P.none or P.mantle,
+			fg = CLRS.text,
+			bg = OPTS.transparent and CLRS.none or CLRS.mantle,
 		},
 		TreesitterContextBottom = {
-			sp = C.transparent and P.dim or P.surface0,
+			sp = OPTS.transparent and CLRS.dim or CLRS.surface0,
 			style = { "underline" },
 		},
-		TreesitterContextLineNumber = C.transparent and {
-			fg = P.rosewater,
+		TreesitterContextLineNumber = OPTS.transparent and {
+			fg = CLRS.rosewater,
 		} or {
-			fg = P.surface1,
-			bg = P.mantle,
+			fg = CLRS.surface1,
+			bg = CLRS.mantle,
 		},
 	}
 end

@@ -4,10 +4,10 @@ M.url = "https://github.com/machakann/vim-sandwich"
 
 function M.get()
 	return {
-		OperatorSandwichAdd = { bg = P.blue, fg = P.base },
-		OperatorSandwichBuns = { bg = P.blue, fg = P.base },
-		OperatorSandwichChange = { bg = P.blue, fg = P.base },
-		OperatorSandwichDelete = { bg = P.blue, fg = P.base },
+		OperatorSandwichAdd = { bg = CLRS.blue, fg = CLRS.base },
+		OperatorSandwichBuns = { bg = CLRS.blue, fg = CLRS.base },
+		OperatorSandwichChange = { bg = CLRS.blue, fg = CLRS.base },
+		OperatorSandwichDelete = { bg = CLRS.blue, fg = CLRS.base },
 	}
 end
 
