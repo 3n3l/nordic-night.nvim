@@ -52,18 +52,21 @@ local defaults = {
 		},
 	},
 
-	--- You can override specific color groups to use other groups or a hex color
-	--- Function will be called with a Colorscheme table
-	--- Refer to `lua/mira_light.lua` or `lua/mira_dark.lua` for the Palette table
-	---@param palette Palette
-	on_colors = function(palette) end,
+	--- You can override specific color groups to use other groups or a hex color.
+	--- Refer to `lua/colors/...` for examples.
+	custom_colors = {
+		all = {},
+		mira_light = {},
+		mira_dark = {},
+	},
 
-	--- You can override specific highlights to use other groups or a hex color
-	--- Function will be called with a Highlights and Colorscheme table
-	--- Refer to `lua/mira_light.lua` or `lua/mira_dark.lua` for the Highlights and ColorScheme table
-	---@param highlights Highlights
-	---@param palette Palette
-	on_highlights = function(highlights, palette) end,
+	--- You can override specific highlights to use other groups or a hex color.
+	--- Refer to `lua/groups/...` for examples.
+	custom_highlights = {
+		all = {},
+		mira_light = {},
+		mira_dark = {},
+	},
 }
 
 ---@type Config

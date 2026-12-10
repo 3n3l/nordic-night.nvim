@@ -48,7 +48,7 @@ function M.get()
 	local colors = vim.deepcopy(require("mira.colors." .. OPTS.style))
 
 	-- the user might have defined own colors, overwrite with them:
-	OPTS.on_colors(colors)
+	colors = vim.tbl_deep_extend("keep", OPTS.custom_colors.all or {}, OPTS.custom_colors[OPTS.style] or {}, colors or {})
 
 	colors.none = "NONE"
 

@@ -82,7 +82,7 @@ M.plugins = {
 
 ---@return Highlights
 function M.setup()
-	local theme = {}
+	local hls = {}
 
 	---@param path string
 	---@return Highlights
@@ -91,35 +91,34 @@ function M.setup()
 		return ok and result or {}
 	end
 
-	theme = vim.tbl_deep_extend("force", theme, load_highlights("mira.groups.editor"), load_highlights("mira.groups.lsp"))
-	theme = vim.tbl_deep_extend("force", theme, load_highlights("mira.groups.treesitter"), load_highlights("mira.groups.syntax"))
+	hls = vim.tbl_deep_extend("force", hls, load_highlights("mira.groups.editor"), load_highlights("mira.groups.lsp"))
+	hls = vim.tbl_deep_extend("force", hls, load_highlights("mira.groups.treesitter"), load_highlights("mira.groups.syntax"))
 
-	-- we can use lazy.nvim to automatically load installed plugins
 	local path = "mira.groups.integrations."
 	if package.loaded.lazy then
+		-- we can use lazy.nvim to automatically load installed plugins
 		local plugins = require("lazy.core.config").plugins
 		for plugin, group in pairs(M.plugins) do
 			if plugins[plugin] then
-				theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group))
+				hls = vim.tbl_deep_extend("force", hls, load_highlights(path .. group))
 			end
 		end
-
-	-- without lazy.nvim we just load all of the plugins
 	else
+		-- without lazy.nvim we just load all of the plugins
 		for _, group in pairs(M.plugins) do
-			theme = vim.tbl_deep_extend("force", theme, load_highlights(path .. group))
+			hls = vim.tbl_deep_extend("force", hls, load_highlights(path .. group))
 		end
 	end
 
 	-- the user might have defined own highlights, overwrite with them:
-	OPTS.on_highlights(theme, CLRS)
+	hls = vim.tbl_deep_extend("keep", OPTS.custom_highlights.all or {}, OPTS.custom_highlights[OPTS.style] or {}, hls or {})
 
-	-- Special case: set terminal colors from provided highlights:
+	-- special case: set terminal colors from provided highlights:
 	for k, v in pairs(require("mira.groups.terminal").get()) do
 		vim.cmd(string.format('let g:%s = "%s"', k, v))
 	end
 
-	return theme
+	return hls
 end
 
 return M
