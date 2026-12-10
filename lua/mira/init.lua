@@ -100,7 +100,22 @@ function M.load(style)
 	P = require("mira.colors").setup()
 	U = require("mira.utils.colors")
 
-	require("mira.theme").setup()
+	-- Reset highlight groups, set the name of the colorscheme
+	if vim.g.colors_name then vim.cmd("hi clear") end
+	vim.o.termguicolors = true
+	vim.g.colors_name = OPTS.style
+
+	-- Load all highlight groups
+	local groups = require("mira.groups").setup()
+	for name, group in pairs(groups) do
+		if group.style then
+			for _, style in ipairs(group.style) do
+				group[style] = true
+			end
+		end
+		group.style = nil
+		vim.api.nvim_set_hl(0, name, group)
+	end
 end
 
 return M
