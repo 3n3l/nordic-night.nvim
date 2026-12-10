@@ -1,1 +1,1 @@
-require("mira").load({ style = "mira_light" })
+require("mira").load("mira_light")
