@@ -23,7 +23,12 @@ function M.load(opts)
 		end
 	end
 
-	M.background[vim.o.background] = config.style
+	P = require("mira.colors").setup()
+	U = require("mira.utils.colors")
+
+	M.background[vim.o.background] = C.style
+
+	require("mira.theme").setup()
 
 	return require("mira.theme").setup(config)
 end
