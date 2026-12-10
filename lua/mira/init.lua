@@ -72,18 +72,21 @@ M.options = {}
 function M.setup(options)
 	local user_options = options or {}
 	M.options = vim.tbl_deep_extend("force", {}, defaults, user_options)
+	M.options.style = vim.o.background == "light" and M.options.background.light or M.options.background.dark
 end
 
----@param opts Config
-function M.load(opts)
+---@param style? "mira_light"|"mira_dark"|"mira_placeholder"
+function M.load(style)
+	M.options.style = style or M.options.style
+
 	-- Letting the color scheme change with `set background=light|dark` requires
 	-- us to set and store the current color scheme and background options
 	local curr_bg = vim.o.background
-	local next_bg = opts.style == "mira_light" and "light" or "dark"
+	local next_bg = M.options.style == "mira_light" and "light" or "dark"
 	if curr_bg ~= next_bg then
-		if vim.g.colors_name == opts.style then
+		if vim.g.colors_name == M.options.style then
 			-- Background has changed, set the style accordingly
-			opts.style = curr_bg == "light" and M.options.background.light or M.options.background.dark
+			M.options.style = curr_bg == "light" and M.options.background.light or M.options.background.dark
 		else
 			-- Color scheme has changed, set the background accordingly
 			vim.o.background = next_bg
@@ -91,9 +94,9 @@ function M.load(opts)
 	end
 
 	-- Store the current style so that style will be applied when changing the background
-	M.options.background[vim.o.background] = opts.style
+	M.options.background[vim.o.background] = M.options.style
 
-	C = vim.tbl_deep_extend("force", M.options, opts)
+	C = M.options
 	P = require("mira.colors").setup()
 	U = require("mira.utils.colors")
 
