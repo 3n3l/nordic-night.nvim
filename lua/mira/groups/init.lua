@@ -71,6 +71,15 @@ M.plugins = {
 	["which-key.nvim"] = "which_key",
 }
 
+---@class Highlight
+---@field fg string|nil
+---@field bg string|nil
+---@field sp string|nil
+---@field style table|nil
+---@field link string|nil
+
+---@alias Highlights table<string,Highlight>
+
 ---@return Highlights
 function M.setup()
 	local theme = {}

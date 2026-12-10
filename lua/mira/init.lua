@@ -98,11 +98,13 @@ function M.load(style)
 
 	-- Global values used by all following operations
 	OPTS = M.options
-	CLRS = require("mira.colors").setup()
+	CLRS = require("mira.colors").get()
 	UTIL = require("mira.utils.colors")
 
 	-- Reset highlight groups, set the name of the colorscheme
-	if vim.g.colors_name then vim.cmd("hi clear") end
+	if vim.g.colors_name
+		then vim.cmd("hi clear")
+	end
 	vim.o.termguicolors = true
 	vim.g.colors_name = OPTS.style
 
