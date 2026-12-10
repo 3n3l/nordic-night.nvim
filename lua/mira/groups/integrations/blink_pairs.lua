@@ -2,18 +2,16 @@ local M = {}
 
 M.url = "https://github.com/saghen/blink.pairs"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		BlinkPairsRed = { fg = palette.red },
-		BlinkPairsYellow = { fg = palette.yellow },
-		BlinkPairsBlue = { fg = palette.blue },
-		BlinkPairsOrange = { fg = palette.peach },
-		BlinkPairsGreen = { fg = palette.green },
-		BlinkPairsPurple = { fg = palette.mauve },
-		BlinkPairsCyan = { fg = palette.teal },
-		BlinkPairsUnmatched = { fg = palette.red },
+		BlinkPairsRed = { fg = P.red },
+		BlinkPairsYellow = { fg = P.yellow },
+		BlinkPairsBlue = { fg = P.blue },
+		BlinkPairsOrange = { fg = P.peach },
+		BlinkPairsGreen = { fg = P.green },
+		BlinkPairsPurple = { fg = P.mauve },
+		BlinkPairsCyan = { fg = P.teal },
+		BlinkPairsUnmatched = { fg = P.red },
 		BlinkPairsMatchParen = { link = "MatchParen" },
 	}
 end

@@ -2,17 +2,15 @@ local M = {}
 
 M.url = "https://github.com/folke/which-key.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		WhichKey = { link = "NormalFloat" },
 		WhichKeyBorder = { link = "FloatBorder" },
 
-		WhichKeyGroup = { fg = palette.blue },
-		WhichKeySeparator = { fg = palette.overlay0 },
-		WhichKeyDesc = { fg = palette.pink },
-		WhichKeyValue = { fg = palette.overlay0 },
+		WhichKeyGroup = { fg = P.blue },
+		WhichKeySeparator = { fg = P.overlay0 },
+		WhichKeyDesc = { fg = P.pink },
+		WhichKeyValue = { fg = P.overlay0 },
 	}
 end
 

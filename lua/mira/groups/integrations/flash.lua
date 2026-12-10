@@ -2,15 +2,13 @@ local M = {}
 
 M.url = "https://github.com/folke/flash.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
-	local bg = config.transparent and palette.none or palette.base
+function M.get()
+	local bg = C.transparent and P.none or P.base
 	return {
-		FlashBackdrop = { fg = palette.overlay0 },
-		FlashLabel = { fg = palette.green, bg = bg, style = { "bold" } },
-		FlashMatch = { fg = palette.lavender, bg = bg },
-		FlashCurrent = { fg = palette.peach, bg = bg },
+		FlashBackdrop = { fg = P.overlay0 },
+		FlashLabel = { fg = P.green, bg = bg, style = { "bold" } },
+		FlashMatch = { fg = P.lavender, bg = bg },
+		FlashCurrent = { fg = P.peach, bg = bg },
 		FlashPrompt = { link = "NormalFloat" },
 	}
 end

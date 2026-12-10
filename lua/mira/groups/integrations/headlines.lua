@@ -2,20 +2,18 @@ local M = {}
 
 M.url = "https://github.com/lukas-reineke/headlines.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		Dash = { fg = palette.overlay2, style = { "bold" } },
+		Dash = { fg = P.overlay2, style = { "bold" } },
 		Quote = { link = "@markup.strong" },
-		CodeBlock = { bg = palette.mantle },
+		CodeBlock = { bg = P.mantle },
 		Headline = { link = "Headline1" },
-		Headline1 = { bg = palette.surface0, fg = palette.red },
-		Headline2 = { bg = palette.surface0, fg = palette.peach },
-		Headline3 = { bg = palette.surface0, fg = palette.yellow },
-		Headline4 = { bg = palette.surface0, fg = palette.green },
-		Headline5 = { bg = palette.surface0, fg = palette.sapphire },
-		Headline6 = { bg = palette.surface0, fg = palette.lavender },
+		Headline1 = { bg = P.surface0, fg = P.red },
+		Headline2 = { bg = P.surface0, fg = P.peach },
+		Headline3 = { bg = P.surface0, fg = P.yellow },
+		Headline4 = { bg = P.surface0, fg = P.green },
+		Headline5 = { bg = P.surface0, fg = P.sapphire },
+		Headline6 = { bg = P.surface0, fg = P.lavender },
 	}
 end
 

@@ -2,11 +2,9 @@ local M = {}
 
 M.url = "https://github.com/kylechui/nvim-surround"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		NvimSurroundHighlight = { sp = palette.peach, style = { "underline" } },
+		NvimSurroundHighlight = { sp = P.peach, style = { "underline" } },
 	}
 end
 

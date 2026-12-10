@@ -2,20 +2,18 @@ local M = {}
 
 M.url = "https://github.com/nvimdev/dashboard-nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		DashboardShortCut = { fg = palette.pink },
-		DashboardHeader = { fg = palette.blue },
-		DashboardCenter = { fg = palette.green },
-		DashboardFooter = { fg = palette.yellow, style = { "italic" } },
-		DashboardMruTitle = { fg = palette.sky },
-		DashboardProjectTitle = { fg = palette.sky },
-		DashboardFiles = { fg = palette.lavender },
-		DashboardKey = { fg = palette.peach },
-		DashboardDesc = { fg = palette.blue },
-		DashboardIcon = { fg = palette.pink, bold = true },
+		DashboardShortCut = { fg = P.pink },
+		DashboardHeader = { fg = P.blue },
+		DashboardCenter = { fg = P.green },
+		DashboardFooter = { fg = P.yellow, style = { "italic" } },
+		DashboardMruTitle = { fg = P.sky },
+		DashboardProjectTitle = { fg = P.sky },
+		DashboardFiles = { fg = P.lavender },
+		DashboardKey = { fg = P.peach },
+		DashboardDesc = { fg = P.blue },
+		DashboardIcon = { fg = P.pink, bold = true },
 	}
 end
 

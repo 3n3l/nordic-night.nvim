@@ -2,11 +2,9 @@ local M = {}
 
 M.url = "https://github.com/DanilaMihailov/beacon.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		Beacon = { bg = palette.blue },
+		Beacon = { bg = P.blue },
 	}
 end
 

@@ -2,12 +2,10 @@ local M = {}
 
 M.url = "https://github.com/simrat39/symbols-outline.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		-- https://github.com/simrat39/symbols-outline.nvim
-		FocusedSymbol = { fg = palette.yellow, bg = palette.none },
+		FocusedSymbol = { fg = P.yellow, bg = P.none },
 
 		-- https://github.com/hedyhli/outline.nvim
 		OutlineCurrent = { link = "FocusedSymbol" },

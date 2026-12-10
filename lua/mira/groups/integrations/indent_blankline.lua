@@ -2,12 +2,10 @@ local M = {}
 
 M.url = "https://github.com/lukas-reineke/indent-blankline.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		IblIndent = { fg = palette.surface0 },
-		IblScope = { fg = palette.overlay2 },
+		IblIndent = { fg = P.surface0 },
+		IblScope = { fg = P.overlay2 },
 	}
 end
 

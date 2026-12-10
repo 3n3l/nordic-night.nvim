@@ -2,27 +2,25 @@ local M = {}
 
 M.url = "https://github.com/rcarriga/nvim-notify"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		NotifyBackground = { bg = (config.transparent and vim.o.winblend == 0) and "#000000" or palette.mantle },
+		NotifyBackground = { bg = (C.transparent and vim.o.winblend == 0) and "#000000" or P.mantle },
 
-		NotifyERRORBorder = { fg = palette.red },
-		NotifyERRORIcon = { fg = palette.red },
-		NotifyERRORTitle = { fg = palette.red, style = { "italic" } },
-		NotifyWARNBorder = { fg = palette.yellow },
-		NotifyWARNIcon = { fg = palette.yellow },
-		NotifyWARNTitle = { fg = palette.yellow, style = { "italic" } },
-		NotifyINFOBorder = { fg = palette.blue },
-		NotifyINFOIcon = { fg = palette.blue },
-		NotifyINFOTitle = { fg = palette.blue, style = { "italic" } },
-		NotifyDEBUGBorder = { fg = palette.peach },
-		NotifyDEBUGIcon = { fg = palette.peach },
-		NotifyDEBUGTitle = { fg = palette.peach, style = { "italic" } },
-		NotifyTRACEBorder = { fg = palette.rosewater },
-		NotifyTRACEIcon = { fg = palette.rosewater },
-		NotifyTRACETitle = { fg = palette.rosewater, style = { "italic" } },
+		NotifyERRORBorder = { fg = P.red },
+		NotifyERRORIcon = { fg = P.red },
+		NotifyERRORTitle = { fg = P.red, style = { "italic" } },
+		NotifyWARNBorder = { fg = P.yellow },
+		NotifyWARNIcon = { fg = P.yellow },
+		NotifyWARNTitle = { fg = P.yellow, style = { "italic" } },
+		NotifyINFOBorder = { fg = P.blue },
+		NotifyINFOIcon = { fg = P.blue },
+		NotifyINFOTitle = { fg = P.blue, style = { "italic" } },
+		NotifyDEBUGBorder = { fg = P.peach },
+		NotifyDEBUGIcon = { fg = P.peach },
+		NotifyDEBUGTitle = { fg = P.peach, style = { "italic" } },
+		NotifyTRACEBorder = { fg = P.rosewater },
+		NotifyTRACEIcon = { fg = P.rosewater },
+		NotifyTRACETitle = { fg = P.rosewater, style = { "italic" } },
 	}
 end
 

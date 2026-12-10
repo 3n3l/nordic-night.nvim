@@ -2,14 +2,12 @@ local M = {}
 
 M.url = "https://github.com/francescarpi/buffon.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		BuffonUnloadedBuffer = { fg = palette.surface1 },
-		BuffonShortcut = { fg = palette.peach },
-		BuffonLineActive = { fg = palette.sapphire },
-		BuffonUnsavedIndicator = { fg = palette.red },
+		BuffonUnloadedBuffer = { fg = P.surface1 },
+		BuffonShortcut = { fg = P.peach },
+		BuffonLineActive = { fg = P.sapphire },
+		BuffonUnsavedIndicator = { fg = P.red },
 	}
 end
 

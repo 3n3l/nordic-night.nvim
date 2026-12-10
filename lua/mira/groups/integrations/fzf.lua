@@ -2,27 +2,25 @@ local M = {}
 
 M.url = "https://github.com/ibhagwan/fzf-lua"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		FzfLuaNormal = { link = "NormalFloat" },
 		FzfLuaBorder = { link = "FloatBorder" },
 		FzfLuaTitle = { link = "FloatTitle" },
-		FzfLuaHeaderBind = { fg = palette.yellow },
-		FzfLuaHeaderText = { fg = palette.peach },
+		FzfLuaHeaderBind = { fg = P.yellow },
+		FzfLuaHeaderText = { fg = P.peach },
 		FzfLuaDirPart = { link = "NonText" },
-		FzfLuaFzfMatch = { fg = palette.blue },
-		FzfLuaFzfPrompt = { fg = palette.blue },
-		FzfLuaPathColNr = { fg = palette.blue },
-		FzfLuaPathLineNr = { fg = palette.green },
-		FzfLuaBufName = { fg = palette.mauve },
-		FzfLuaBufNr = { fg = palette.yellow },
-		FzfLuaBufFlagCur = { fg = palette.peach },
-		FzfLuaBufFlagAlt = { fg = palette.blue },
-		FzfLuaTabTitle = { fg = palette.sky },
-		FzfLuaTabMarker = { fg = palette.yellow },
-		FzfLuaLiveSym = { fg = palette.peach },
+		FzfLuaFzfMatch = { fg = P.blue },
+		FzfLuaFzfPrompt = { fg = P.blue },
+		FzfLuaPathColNr = { fg = P.blue },
+		FzfLuaPathLineNr = { fg = P.green },
+		FzfLuaBufName = { fg = P.mauve },
+		FzfLuaBufNr = { fg = P.yellow },
+		FzfLuaBufFlagCur = { fg = P.peach },
+		FzfLuaBufFlagAlt = { fg = P.blue },
+		FzfLuaTabTitle = { fg = P.sky },
+		FzfLuaTabMarker = { fg = P.yellow },
+		FzfLuaLiveSym = { fg = P.peach },
 	}
 end
 

@@ -2,17 +2,15 @@ local M = {}
 
 M.url = "https://github.com/HiPhish/rainbow-delimiters.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		RainbowDelimiterRed = { fg = palette.red },
-		RainbowDelimiterYellow = { fg = palette.yellow },
-		RainbowDelimiterBlue = { fg = palette.blue },
-		RainbowDelimiterOrange = { fg = palette.peach },
-		RainbowDelimiterGreen = { fg = palette.green },
-		RainbowDelimiterViolet = { fg = palette.mauve },
-		RainbowDelimiterCyan = { fg = palette.teal },
+		RainbowDelimiterRed = { fg = P.red },
+		RainbowDelimiterYellow = { fg = P.yellow },
+		RainbowDelimiterBlue = { fg = P.blue },
+		RainbowDelimiterOrange = { fg = P.peach },
+		RainbowDelimiterGreen = { fg = P.green },
+		RainbowDelimiterViolet = { fg = P.mauve },
+		RainbowDelimiterCyan = { fg = P.teal },
 	}
 end
 

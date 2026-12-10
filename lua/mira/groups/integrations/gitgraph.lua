@@ -2,21 +2,19 @@ local M = {}
 
 M.url = "https://github.com/isakbm/gitgraph.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		GitGraphHash = { fg = palette.mauve },
-		GitGraphTimestamp = { fg = palette.lavender },
-		GitGraphAuthor = { fg = palette.flamingo },
-		GitGraphBranchName = { fg = palette.teal },
-		GitGraphBranchTag = { fg = palette.pink },
-		GitGraphBranchMsg = { fg = palette.overlay2 },
-		GitGraphBranch1 = { fg = palette.yellow },
-		GitGraphBranch2 = { fg = palette.pink },
-		GitGraphBranch3 = { fg = palette.sky },
-		GitGraphBranch4 = { fg = palette.green },
-		GitGraphBranch5 = { fg = palette.red },
+		GitGraphHash = { fg = P.mauve },
+		GitGraphTimestamp = { fg = P.lavender },
+		GitGraphAuthor = { fg = P.flamingo },
+		GitGraphBranchName = { fg = P.teal },
+		GitGraphBranchTag = { fg = P.pink },
+		GitGraphBranchMsg = { fg = P.overlay2 },
+		GitGraphBranch1 = { fg = P.yellow },
+		GitGraphBranch2 = { fg = P.pink },
+		GitGraphBranch3 = { fg = P.sky },
+		GitGraphBranch4 = { fg = P.green },
+		GitGraphBranch5 = { fg = P.red },
 	}
 end
 

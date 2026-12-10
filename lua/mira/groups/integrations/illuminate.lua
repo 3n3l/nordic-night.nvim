@@ -2,13 +2,11 @@ local M = {}
 
 M.url = "https://github.com/RRethy/vim-illuminate"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		IlluminatedWordText = { bg = U.darken(palette.surface1, 0.7, palette.base) },
-		IlluminatedWordRead = { bg = U.darken(palette.surface1, 0.7, palette.base) },
-		IlluminatedWordWrite = { bg = U.darken(palette.surface1, 0.7, palette.base) },
+		IlluminatedWordText = { bg = U.darken(P.surface1, 0.7, P.base) },
+		IlluminatedWordRead = { bg = U.darken(P.surface1, 0.7, P.base) },
+		IlluminatedWordWrite = { bg = U.darken(P.surface1, 0.7, P.base) },
 	}
 end
 

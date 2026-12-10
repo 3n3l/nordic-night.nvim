@@ -2,16 +2,14 @@ local M = {}
 
 M.url = "https://github.com/airblade/vim-gitgutter"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		GitGutterAdd = { fg = palette.green },
-		GitGutterChange = { fg = palette.yellow },
-		GitGutterDelete = { fg = palette.red },
-		GitGutterAddLineNr = { fg = palette.green },
-		GitGutterChangeLineNr = { fg = palette.yellow },
-		GitGutterDeleteLineNr = { fg = palette.red },
+		GitGutterAdd = { fg = P.green },
+		GitGutterChange = { fg = P.yellow },
+		GitGutterDelete = { fg = P.red },
+		GitGutterAddLineNr = { fg = P.green },
+		GitGutterChangeLineNr = { fg = P.yellow },
+		GitGutterDeleteLineNr = { fg = P.red },
 	}
 end
 

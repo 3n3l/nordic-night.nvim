@@ -2,12 +2,10 @@ local M = {}
 
 M.url = "https://github.com/justinmk/vim-sneak"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		Sneak = { fg = palette.overlay2, bg = palette.pink },
-		SneakScope = { bg = palette.text },
+		Sneak = { fg = P.overlay2, bg = P.pink },
+		SneakScope = { bg = P.text },
 	}
 end
 

@@ -24,8 +24,7 @@ return {
 	surface2 = "#acb0be",
 	surface1 = "#bcc0cc",
 	surface0 = "#ccd0da",
-	-- base = "#eff1f5",
-	base = "#000fff",
+	base = "#eff1f5",
 	mantle = "#e6e9ef",
 	crust = "#dce0e8",
 }

@@ -2,9 +2,7 @@ local M = {}
 
 M.url = "https://github.com/nvim-telescope/telescope.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	local hlgroups = {
 		TelescopeBorder = { link = "FloatBorder" },
 		TelescopeNormal = { link = "NormalFloat" },
@@ -12,29 +10,29 @@ function M.get(config, palette)
 		TelescopePromptNormal = { link = "TelescopeNormal" },
 		TelescopeResultsNormal = { link = "TelescopeNormal" },
 		TelescopeTitle = { link = "FloatTitle" },
-		TelescopeSelectionCaret = { fg = palette.flamingo, bg = palette.surface0 },
+		TelescopeSelectionCaret = { fg = P.flamingo, bg = P.surface0 },
 		TelescopeSelection = {
-			fg = palette.flamingo,
-			bg = palette.surface0,
+			fg = P.flamingo,
+			bg = P.surface0,
 			style = { "bold" },
 		},
-		TelescopeMatching = { fg = palette.blue },
-		TelescopePromptPrefix = { fg = palette.flamingo },
+		TelescopeMatching = { fg = P.blue },
+		TelescopePromptPrefix = { fg = P.flamingo },
 	}
 
 	-- -- TODO: replace this with a hardcoded style later on
-	-- if config.float.solid then
+	-- if C.float.solid then
 	-- 	hlgroups["TelescopePreviewTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.green,
+	-- 		fg = P.crust,
+	-- 		bg = P.green,
 	-- 	}
 	-- 	hlgroups["TelescopePromptTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.red,
+	-- 		fg = P.crust,
+	-- 		bg = P.red,
 	-- 	}
 	-- 	hlgroups["TelescopeResultsTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.lavender,
+	-- 		fg = P.crust,
+	-- 		bg = P.lavender,
 	-- 	}
 	-- end
 

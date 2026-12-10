@@ -2,49 +2,47 @@ local M = {}
 
 M.url = "https://github.com/rcarriga/nvim-dap-ui"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		DapUIScope = { fg = palette.sky },
-		DapUIType = { fg = palette.mauve },
-		DapUIValue = { fg = palette.sky },
-		DapUIVariable = { fg = palette.text },
-		DapUIModifiedValue = { fg = palette.peach },
-		DapUIDecoration = { fg = palette.sky },
-		DapUIThread = { fg = palette.green },
-		DapUIStoppedThread = { fg = palette.sky },
-		DapUISource = { fg = palette.lavender },
-		DapUILineNumber = { fg = palette.sky },
+		DapUIScope = { fg = P.sky },
+		DapUIType = { fg = P.mauve },
+		DapUIValue = { fg = P.sky },
+		DapUIVariable = { fg = P.text },
+		DapUIModifiedValue = { fg = P.peach },
+		DapUIDecoration = { fg = P.sky },
+		DapUIThread = { fg = P.green },
+		DapUIStoppedThread = { fg = P.sky },
+		DapUISource = { fg = P.lavender },
+		DapUILineNumber = { fg = P.sky },
 		DapUIFloatBorder = { link = "FloatBorder" },
 
-		DapUIWatchesEmpty = { fg = palette.maroon },
-		DapUIWatchesValue = { fg = palette.green },
-		DapUIWatchesError = { fg = palette.maroon },
+		DapUIWatchesEmpty = { fg = P.maroon },
+		DapUIWatchesValue = { fg = P.green },
+		DapUIWatchesError = { fg = P.maroon },
 
-		DapUIBreakpointsPath = { fg = palette.sky },
-		DapUIBreakpointsInfo = { fg = palette.green },
-		DapUIBreakpointsCurrentLine = { fg = palette.green, style = { "bold" } },
-		DapUIBreakpointsDisabledLine = { fg = palette.surface2 },
+		DapUIBreakpointsPath = { fg = P.sky },
+		DapUIBreakpointsInfo = { fg = P.green },
+		DapUIBreakpointsCurrentLine = { fg = P.green, style = { "bold" } },
+		DapUIBreakpointsDisabledLine = { fg = P.surface2 },
 
-		DapUIStepOver = { fg = palette.blue },
+		DapUIStepOver = { fg = P.blue },
 		DapUIStepOverNC = { link = "DapUIStepOver" },
-		DapUIStepInto = { fg = palette.blue },
+		DapUIStepInto = { fg = P.blue },
 		DapUIStepIntoNC = { link = "DapUIStepInto" },
-		DapUIStepBack = { fg = palette.blue },
+		DapUIStepBack = { fg = P.blue },
 		DapUIStepBackNC = { link = "DapUIStepBack" },
-		DapUIStepOut = { fg = palette.blue },
+		DapUIStepOut = { fg = P.blue },
 		DapUIStepOutNC = { link = "DapUIStepOut" },
-		DapUIStop = { fg = palette.red },
+		DapUIStop = { fg = P.red },
 		DapUIStopNC = { link = "DapUIStop" },
-		DapUIPlayPause = { fg = palette.green },
+		DapUIPlayPause = { fg = P.green },
 		DapUIPlayPauseNC = { link = "DapUIPlayPause" },
-		DapUIRestart = { fg = palette.green },
+		DapUIRestart = { fg = P.green },
 		DapUIRestartNC = { link = "DapUIRestart" },
-		DapUIUnavailable = { fg = palette.surface1 },
+		DapUIUnavailable = { fg = P.surface1 },
 		DapUIUnavailableNC = { link = "DapUIUnavailable" },
 
-		DapUIWinSelect = { fg = palette.peach },
+		DapUIWinSelect = { fg = P.peach },
 	}
 end
 

@@ -2,24 +2,22 @@ local M = {}
 
 M.url = "https://github.com/ggandor/lightspeed.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		LightspeedLabel = { fg = palette.red, style = { "bold", "underline" } },
+		LightspeedLabel = { fg = P.red, style = { "bold", "underline" } },
 		LightspeedLabelDistant = {
-			fg = U.vary_color({ light = palette.blue }, palette.sky),
+			fg = U.vary_color({ light = P.blue }, P.sky),
 			style = { "bold", "underline" },
 		},
 		LightspeedShortcut = {
 			fg = "#ffffff",
-			bg = U.increase_saturation(palette.red, 0.7),
+			bg = U.increase_saturation(P.red, 0.7),
 			style = { "bold" },
 		},
 		LightspeedMaskedChar = {
-			fg = U.vary_color({ light = U.lighten(palette.pink, 0.7, palette.text) }, U.darken(palette.pink, 0.7, palette.base)),
+			fg = U.vary_color({ light = U.lighten(P.pink, 0.7, P.text) }, U.darken(P.pink, 0.7, P.base)),
 		},
-		LightspeedUnlabeledMatch = { fg = palette.text, style = { "bold" } },
+		LightspeedUnlabeledMatch = { fg = P.text, style = { "bold" } },
 		LightspeedGreyWash = { link = "Comment" },
 		LightspeedUniqueChar = { link = "LightspeedUnlabeledMatch" },
 		LightspeedOneCharMatch = { link = "LightspeedShortcut" },

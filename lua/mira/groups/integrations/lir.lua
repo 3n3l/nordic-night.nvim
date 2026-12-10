@@ -2,27 +2,25 @@ local M = {}
 
 M.url = "https://github.com/tamago324/lir.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		LirFloatNormal = { fg = palette.text, bg = config.transparent and palette.none or palette.mantle },
+		LirFloatNormal = { fg = P.text, bg = C.transparent and P.none or P.mantle },
 		LirFloatBorder = {
-			fg = config.transparent and palette.surface1 or palette.base,
-			bg = config.transparent and palette.none or palette.base,
+			fg = C.transparent and P.surface1 or P.base,
+			bg = C.transparent and P.none or P.base,
 		},
 		LirFloatCursorLine = { link = "CursorLine" },
-		LirDir = { fg = palette.blue },
-		LirSymLink = { fg = palette.pink },
-		LirEmptyDirText = { fg = palette.blue },
-		LirFloatCurdirWindowNormal = { fg = palette.text },
-		LirFloatCurdirWindowDirName = { fg = palette.lavender, style = { "bold" } },
-		LirGitStatusBracket = { fg = palette.overlay0 },
-		LirGitStatusIndex = { fg = palette.blue },
-		LirGitStatusWorktree = { fg = palette.yellow },
-		LirGitStatusUnmerged = { fg = palette.red },
-		LirGitStatusUntracked = { fg = palette.subtext0 },
-		LirGitStatusIgnored = { fg = palette.subtext0 },
+		LirDir = { fg = P.blue },
+		LirSymLink = { fg = P.pink },
+		LirEmptyDirText = { fg = P.blue },
+		LirFloatCurdirWindowNormal = { fg = P.text },
+		LirFloatCurdirWindowDirName = { fg = P.lavender, style = { "bold" } },
+		LirGitStatusBracket = { fg = P.overlay0 },
+		LirGitStatusIndex = { fg = P.blue },
+		LirGitStatusWorktree = { fg = P.yellow },
+		LirGitStatusUnmerged = { fg = P.red },
+		LirGitStatusUntracked = { fg = P.subtext0 },
+		LirGitStatusIgnored = { fg = P.subtext0 },
 	}
 end
 

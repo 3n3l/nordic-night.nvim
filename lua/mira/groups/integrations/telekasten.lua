@@ -2,13 +2,11 @@ local M = {}
 
 M.url = "https://github.com/nvim-telekasten/telekasten.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		tkLink = { fg = palette.blue },
-		tkBrackets = { fg = palette.pink },
-		tkTag = { fg = palette.sky },
+		tkLink = { fg = P.blue },
+		tkBrackets = { fg = P.pink },
+		tkTag = { fg = P.sky },
 	}
 end
 

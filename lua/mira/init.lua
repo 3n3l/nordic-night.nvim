@@ -1,22 +1,22 @@
 local M = {}
 
-U = require("mira.utils")
-
 ---@type {light?: string, dark?: string}
 M.background = {}
 
----@param opts? Config
+---@param opts Config
 function M.load(opts)
-	local config = require("mira.config").extend(opts)
+	-- _C, _P, _U = C, P, U
+	C = require("mira.config").extend(opts)
 
 	-- Letting the color scheme change with `set background=light|dark` requires
 	-- us to set and store the current color scheme and background options
+	-- local style = opts.style or ""
 	local curr_bg = vim.o.background
-	local next_bg = config.style == "mira_light" and "light" or "dark"
+	local next_bg = C.style == "mira_light" and "light" or "dark"
 	if curr_bg ~= next_bg then
-		if vim.g.colors_name == config.style then
+		if vim.g.colors_name == C.style then
 			-- Background has changed, set the style accordingly
-			config.style = curr_bg == "light" and (M.background.light or config.background.light) or (M.background.dark or config.background.dark)
+			C.style = curr_bg == "light" and (M.background.light or C.background.light) or (M.background.dark or C.background.dark)
 		else
 			-- Color scheme has changed, set the background accordingly
 			vim.o.background = next_bg
@@ -30,7 +30,7 @@ function M.load(opts)
 
 	require("mira.theme").setup()
 
-	return require("mira.theme").setup(config)
+	-- C, P, U = _C, _P, _U
 end
 
 function M.setup(opts)

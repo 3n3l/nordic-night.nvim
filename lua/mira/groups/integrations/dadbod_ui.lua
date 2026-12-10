@@ -2,13 +2,11 @@ local M = {}
 
 M.url = "https://github.com/kristijanhusak/vim-dadbod-ui"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		NotificationInfo = { fg = palette.blue, bg = palette.mantle },
-		NotificationWarning = { fg = palette.yellow, bg = palette.mantle },
-		NotificationError = { fg = palette.red, bg = palette.mantle },
+		NotificationInfo = { fg = P.blue, bg = P.mantle },
+		NotificationWarning = { fg = P.yellow, bg = P.mantle },
+		NotificationError = { fg = P.red, bg = P.mantle },
 	}
 end
 

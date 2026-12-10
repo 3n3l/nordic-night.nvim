@@ -2,15 +2,13 @@ local M = {}
 
 M.url = "https://github.com/j-hui/fidget.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		FidgetTask = {
-			bg = config.transparent and palette.none or palette.mantle,
-			fg = palette.text,
+			bg = C.transparent and P.none or P.mantle,
+			fg = P.text,
 		},
-		FidgetTitle = { fg = palette.blue },
+		FidgetTitle = { fg = P.blue },
 	}
 end
 

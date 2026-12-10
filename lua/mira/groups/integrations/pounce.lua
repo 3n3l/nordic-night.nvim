@@ -2,14 +2,12 @@ local M = {}
 
 M.url = "https://github.com/rlane/pounce.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		PounceMatch = { bg = U.lighten(palette.green, 0.7), fg = palette.base, style = { "bold" } },
-		PounceGap = { bg = U.darken(palette.green, 0.7), fg = palette.base, style = { "bold" } },
-		PounceAccept = { bg = palette.peach, fg = palette.base, style = { "bold" } },
-		PounceAcceptBest = { bg = palette.teal, fg = palette.base, style = { "bold" } },
+		PounceMatch = { bg = U.lighten(P.green, 0.7), fg = P.base, style = { "bold" } },
+		PounceGap = { bg = U.darken(P.green, 0.7), fg = P.base, style = { "bold" } },
+		PounceAccept = { bg = P.peach, fg = P.base, style = { "bold" } },
+		PounceAcceptBest = { bg = P.teal, fg = P.base, style = { "bold" } },
 	}
 end
 

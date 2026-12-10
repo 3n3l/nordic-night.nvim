@@ -2,14 +2,12 @@ local M = {}
 
 M.url = "https://github.com/s1n7ax/nvim-window-picker"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		WindowPickerStatusLine = { fg = palette.red, style = { "bold" } },
-		WindowPickerStatusLineNC = { fg = palette.red, style = { "bold" } },
-		WindowPickerWinBar = { fg = palette.red, style = { "bold" } },
-		WindowPickerWinBarNC = { fg = palette.red, style = { "bold" } },
+		WindowPickerStatusLine = { fg = P.red, style = { "bold" } },
+		WindowPickerStatusLineNC = { fg = P.red, style = { "bold" } },
+		WindowPickerWinBar = { fg = P.red, style = { "bold" } },
+		WindowPickerWinBarNC = { fg = P.red, style = { "bold" } },
 	}
 end
 

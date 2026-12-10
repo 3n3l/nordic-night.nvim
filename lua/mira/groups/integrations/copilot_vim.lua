@@ -2,12 +2,10 @@ local M = {}
 
 M.url = "https://github.com/github/copilot.vim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		CopilotSuggestion = { fg = palette.overlay0 },
-		CopilotAnnotation = { fg = palette.blue },
+		CopilotSuggestion = { fg = P.overlay0 },
+		CopilotAnnotation = { fg = P.blue },
 	}
 end
 

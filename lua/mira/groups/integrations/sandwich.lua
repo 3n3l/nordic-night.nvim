@@ -2,14 +2,12 @@ local M = {}
 
 M.url = "https://github.com/machakann/vim-sandwich"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		OperatorSandwichAdd = { bg = palette.blue, fg = palette.base },
-		OperatorSandwichBuns = { bg = palette.blue, fg = palette.base },
-		OperatorSandwichChange = { bg = palette.blue, fg = palette.base },
-		OperatorSandwichDelete = { bg = palette.blue, fg = palette.base },
+		OperatorSandwichAdd = { bg = P.blue, fg = P.base },
+		OperatorSandwichBuns = { bg = P.blue, fg = P.base },
+		OperatorSandwichChange = { bg = P.blue, fg = P.base },
+		OperatorSandwichDelete = { bg = P.blue, fg = P.base },
 	}
 end
 

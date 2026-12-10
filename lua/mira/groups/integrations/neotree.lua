@@ -2,48 +2,46 @@ local M = {}
 
 M.url = "https://github.com/nvim-neo-tree/neo-tree.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
-	local active_bg = config.transparent and palette.none or palette.mantle
-	local inactive_bg = config.transparent and palette.none or palette.base
+function M.get()
+	local active_bg = C.transparent and P.none or P.mantle
+	local inactive_bg = C.transparent and P.none or P.base
 	return {
-		NeoTreeDirectoryName = { fg = palette.blue },
-		NeoTreeDirectoryIcon = { fg = palette.blue },
-		NeoTreeNormal = { fg = palette.text, bg = active_bg },
-		NeoTreeNormalNC = { fg = palette.text, bg = active_bg },
-		NeoTreeExpander = { fg = palette.overlay0 },
-		NeoTreeIndentMarker = { fg = palette.overlay0 },
-		NeoTreeRootName = { fg = palette.blue, style = { "bold" } },
-		NeoTreeSymbolicLinkTarget = { fg = palette.pink },
-		NeoTreeModified = { fg = palette.peach },
+		NeoTreeDirectoryName = { fg = P.blue },
+		NeoTreeDirectoryIcon = { fg = P.blue },
+		NeoTreeNormal = { fg = P.text, bg = active_bg },
+		NeoTreeNormalNC = { fg = P.text, bg = active_bg },
+		NeoTreeExpander = { fg = P.overlay0 },
+		NeoTreeIndentMarker = { fg = P.overlay0 },
+		NeoTreeRootName = { fg = P.blue, style = { "bold" } },
+		NeoTreeSymbolicLinkTarget = { fg = P.pink },
+		NeoTreeModified = { fg = P.peach },
 
-		NeoTreeGitAdded = { fg = palette.green },
-		NeoTreeGitConflict = { fg = palette.red },
-		NeoTreeGitDeleted = { fg = palette.red },
-		NeoTreeGitIgnored = { fg = palette.overlay0 },
-		NeoTreeGitModified = { fg = palette.yellow },
-		NeoTreeGitUnstaged = { fg = palette.red },
-		NeoTreeGitUntracked = { fg = palette.mauve },
-		NeoTreeGitStaged = { fg = palette.green },
+		NeoTreeGitAdded = { fg = P.green },
+		NeoTreeGitConflict = { fg = P.red },
+		NeoTreeGitDeleted = { fg = P.red },
+		NeoTreeGitIgnored = { fg = P.overlay0 },
+		NeoTreeGitModified = { fg = P.yellow },
+		NeoTreeGitUnstaged = { fg = P.red },
+		NeoTreeGitUntracked = { fg = P.mauve },
+		NeoTreeGitStaged = { fg = P.green },
 
 		NeoTreeFloatBorder = { link = "FloatBorder" },
 		NeoTreeFloatTitle = { link = "FloatTitle" },
-		NeoTreeTitleBar = { fg = palette.mantle, bg = palette.blue },
+		NeoTreeTitleBar = { fg = P.mantle, bg = P.blue },
 
-		NeoTreeFileNameOpened = { fg = palette.pink },
-		NeoTreeDimText = { fg = palette.overlay1 },
-		NeoTreeFilterTerm = { fg = palette.green, style = { "bold" } },
-		NeoTreeTabActive = { bg = active_bg, fg = palette.lavender, style = { "bold" } },
-		NeoTreeTabInactive = { bg = inactive_bg, fg = palette.overlay0 },
+		NeoTreeFileNameOpened = { fg = P.pink },
+		NeoTreeDimText = { fg = P.overlay1 },
+		NeoTreeFilterTerm = { fg = P.green, style = { "bold" } },
+		NeoTreeTabActive = { bg = active_bg, fg = P.lavender, style = { "bold" } },
+		NeoTreeTabInactive = { bg = inactive_bg, fg = P.overlay0 },
 		NeoTreeTabSeparatorActive = { fg = active_bg, bg = active_bg },
 		NeoTreeTabSeparatorInactive = { fg = inactive_bg, bg = inactive_bg },
-		NeoTreeVertSplit = { fg = palette.base, bg = inactive_bg },
+		NeoTreeVertSplit = { fg = P.base, bg = inactive_bg },
 		NeoTreeWinSeparator = {
-			fg = config.transparent and palette.surface1 or palette.base,
-			bg = config.transparent and palette.none or palette.base,
+			fg = C.transparent and P.surface1 or P.base,
+			bg = C.transparent and P.none or P.base,
 		},
-		NeoTreeStatusLineNC = { fg = palette.mantle, bg = palette.mantle },
+		NeoTreeStatusLineNC = { fg = P.mantle, bg = P.mantle },
 	}
 end
 

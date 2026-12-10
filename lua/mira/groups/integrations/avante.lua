@@ -2,37 +2,35 @@ local M = {}
 
 M.url = "https://github.com/yetone/avante.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		-- titles
-		AvanteTitle = { fg = palette.lavender },
-		AvanteReversedTitle = { fg = palette.lavender },
+		AvanteTitle = { fg = P.lavender },
+		AvanteReversedTitle = { fg = P.lavender },
 
-		AvanteSubtitle = { fg = palette.peach },
-		AvanteReversedSubtitle = { fg = palette.peach },
+		AvanteSubtitle = { fg = P.peach },
+		AvanteReversedSubtitle = { fg = P.peach },
 
-		AvanteThirdTitle = { fg = palette.blue },
-		AvanteReversedThirdTitle = { fg = palette.blue },
+		AvanteThirdTitle = { fg = P.blue },
+		AvanteReversedThirdTitle = { fg = P.blue },
 
 		-- hints
-		AvanteInlineHint = { fg = palette.overlay0 },
-		AvantePopupHint = { fg = palette.overlay0 },
-		AvanteAnnotation = { fg = palette.overlay0 },
-		AvanteSuggestion = { fg = palette.overlay0 },
+		AvanteInlineHint = { fg = P.overlay0 },
+		AvantePopupHint = { fg = P.overlay0 },
+		AvanteAnnotation = { fg = P.overlay0 },
+		AvanteSuggestion = { fg = P.overlay0 },
 
 		-- conflicts
-		AvanteConflictCurrent = { bg = config.transparent and palette.none or palette.mantle, fg = palette.green },
-		AvanteConflictCurrentLabel = { bg = config.transparent and palette.none or palette.mantle, fg = palette.green },
+		AvanteConflictCurrent = { bg = C.transparent and P.none or P.mantle, fg = P.green },
+		AvanteConflictCurrentLabel = { bg = C.transparent and P.none or P.mantle, fg = P.green },
 
-		AvanteConflictIncoming = { bg = config.transparent and palette.none or palette.mantle, fg = palette.blue },
-		AvanteConflictIncomingLabel = { bg = config.transparent and palette.none or palette.mantle, fg = palette.blue },
+		AvanteConflictIncoming = { bg = C.transparent and P.none or P.mantle, fg = P.blue },
+		AvanteConflictIncomingLabel = { bg = C.transparent and P.none or P.mantle, fg = P.blue },
 
-		AvanteConflictAncestor = { bg = config.transparent and palette.none or palette.mantle, fg = palette.teal },
-		AvanteConflictAncestorLabel = { bg = config.transparent and palette.none or palette.mantle, fg = palette.teal },
+		AvanteConflictAncestor = { bg = C.transparent and P.none or P.mantle, fg = P.teal },
+		AvanteConflictAncestorLabel = { bg = C.transparent and P.none or P.mantle, fg = P.teal },
 
-		AvanteToBeDeleted = { bg = config.transparent and palette.none or palette.mantle, fg = palette.red },
+		AvanteToBeDeleted = { bg = C.transparent and P.none or P.mantle, fg = P.red },
 
 		AvanteSidebarWinSeparator = { link = "WinSeparator" },
 

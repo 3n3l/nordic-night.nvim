@@ -71,18 +71,15 @@ M.plugins = {
 	["which-key.nvim"] = "which_key",
 }
 
----@param config Config
----@param palette Palette
 ---@return Highlights
-function M.setup(config, palette)
+function M.setup()
 	local theme = {}
 
 	---@param path string
 	---@return Highlights
 	local load_highlights = function(path)
-		local ok, result = pcall(function() return require(path).get(config, palette) end)
-		if ok then return result end
-		return {}
+		local ok, result = pcall(function() return require(path).get(C, P) end)
+		return ok and result or {}
 	end
 
 	theme = vim.tbl_deep_extend("force", theme, load_highlights("mira.groups.editor"), load_highlights("mira.groups.lsp"))
@@ -90,7 +87,6 @@ function M.setup(config, palette)
 
 	-- we can use lazy.nvim to automatically load installed plugins
 	local path = "mira.groups.integrations."
-	-- TODO: undo this after testing!
 	if package.loaded.lazy then
 		local plugins = require("lazy.core.config").plugins
 		for plugin, group in pairs(M.plugins) do
@@ -107,7 +103,7 @@ function M.setup(config, palette)
 	end
 
 	-- the user might have defined own highlights, overwrite with them:
-	config.on_highlights(theme, palette)
+	C.on_highlights(theme, P)
 
 	return theme
 end

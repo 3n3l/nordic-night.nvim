@@ -2,11 +2,7 @@ local M = {}
 
 M.url = "https://github.com/folke/snacks.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
-	local indent_scope_color = U.select_color(config.integrations.snacks.indent_scope_color, "overlay2")
-
+function M.get()
 	local hlgroups = {
 		SnacksNormal = { link = "Normal" },
 		SnacksWinBar = { link = "Title" },
@@ -14,78 +10,78 @@ function M.get(config, palette)
 		SnacksNormalNC = { link = "NormalFloat" },
 		SnacksWinBarNC = { link = "SnacksWinBar" },
 
-		SnacksNotifierInfo = { fg = palette.blue },
-		SnacksNotifierIconInfo = { fg = palette.blue },
-		SnacksNotifierTitleInfo = { fg = palette.blue, style = { "italic" } },
+		SnacksNotifierInfo = { fg = P.blue },
+		SnacksNotifierIconInfo = { fg = P.blue },
+		SnacksNotifierTitleInfo = { fg = P.blue, style = { "italic" } },
 		SnacksNotifierFooterInfo = { link = "DiagnosticInfo" },
-		SnacksNotifierBorderInfo = { fg = palette.blue },
-		SnacksNotifierWarn = { fg = palette.yellow },
-		SnacksNotifierIconWarn = { fg = palette.yellow },
-		SnacksNotifierTitleWarn = { fg = palette.yellow, style = { "italic" } },
-		SnacksNotifierBorderWarn = { fg = palette.yellow },
+		SnacksNotifierBorderInfo = { fg = P.blue },
+		SnacksNotifierWarn = { fg = P.yellow },
+		SnacksNotifierIconWarn = { fg = P.yellow },
+		SnacksNotifierTitleWarn = { fg = P.yellow, style = { "italic" } },
+		SnacksNotifierBorderWarn = { fg = P.yellow },
 		SnacksNotifierFooterWarn = { link = "DiagnosticWarn" },
-		SnacksNotifierDebug = { fg = palette.peach },
-		SnacksNotifierIconDebug = { fg = palette.peach },
-		SnacksNotifierTitleDebug = { fg = palette.peach, style = { "italic" } },
-		SnacksNotifierBorderDebug = { fg = palette.peach },
+		SnacksNotifierDebug = { fg = P.peach },
+		SnacksNotifierIconDebug = { fg = P.peach },
+		SnacksNotifierTitleDebug = { fg = P.peach, style = { "italic" } },
+		SnacksNotifierBorderDebug = { fg = P.peach },
 		SnacksNotifierFooterDebug = { link = "DiagnosticHint" },
-		SnacksNotifierError = { fg = palette.red },
-		SnacksNotifierIconError = { fg = palette.red },
-		SnacksNotifierTitleError = { fg = palette.red, style = { "italic" } },
-		SnacksNotifierBorderError = { fg = palette.red },
+		SnacksNotifierError = { fg = P.red },
+		SnacksNotifierIconError = { fg = P.red },
+		SnacksNotifierTitleError = { fg = P.red, style = { "italic" } },
+		SnacksNotifierBorderError = { fg = P.red },
 		SnacksNotifierFooterError = { link = "DiagnosticError" },
-		SnacksNotifierTrace = { fg = palette.rosewater },
-		SnacksNotifierIconTrace = { fg = palette.rosewater },
-		SnacksNotifierTitleTrace = { fg = palette.rosewater, style = { "italic" } },
-		SnacksNotifierBorderTrace = { fg = palette.rosewater },
+		SnacksNotifierTrace = { fg = P.rosewater },
+		SnacksNotifierIconTrace = { fg = P.rosewater },
+		SnacksNotifierTitleTrace = { fg = P.rosewater, style = { "italic" } },
+		SnacksNotifierBorderTrace = { fg = P.rosewater },
 		SnacksNotifierFooterTrace = { link = "DiagnosticHint" },
 
 		SnacksDashboardNormal = { link = "Normal" },
-		SnacksDashboardDesc = { fg = palette.blue },
-		SnacksDashboardFile = { fg = palette.lavender },
+		SnacksDashboardDesc = { fg = P.blue },
+		SnacksDashboardFile = { fg = P.lavender },
 		SnacksDashboardDir = { link = "NonText" },
-		SnacksDashboardFooter = { fg = palette.yellow, style = { "italic" } },
-		SnacksDashboardHeader = { fg = palette.blue },
-		SnacksDashboardIcon = { fg = palette.pink, bold = true },
-		SnacksDashboardKey = { fg = palette.peach },
+		SnacksDashboardFooter = { fg = P.yellow, style = { "italic" } },
+		SnacksDashboardHeader = { fg = P.blue },
+		SnacksDashboardIcon = { fg = P.pink, bold = true },
+		SnacksDashboardKey = { fg = P.peach },
 		SnacksDashboardTerminal = { link = "SnacksDashboardNormal" },
 		SnacksDashboardSpecial = { link = "Special" },
 		SnacksDashboardTitle = { link = "Title" },
 
-		SnacksIndent = { fg = palette.surface0 },
-		SnacksIndentScope = { fg = indent_scope_color },
+		SnacksIndent = { fg = P.surface0 },
+		SnacksIndentScope = { fg = P.overlay2 },
 
 		SnacksPickerSelected = {
-			fg = config.transparent and palette.flamingo or palette.text,
-			bg = config.transparent and palette.none or palette.surface0,
+			fg = C.transparent and P.flamingo or P.text,
+			bg = C.transparent and P.none or P.surface0,
 			style = { "bold" },
 		},
-		SnacksPickerMatch = { fg = palette.blue },
+		SnacksPickerMatch = { fg = P.blue },
 
 		SnacksPicker = { link = "NormalFloat" },
 		SnacksPickerBorder = { link = "FloatBorder" },
 		SnacksPickerInputBorder = { link = "SnacksPickerBorder" },
 		SnacksPickerInput = { link = "NormalFloat" },
-		SnacksPickerPrompt = { fg = palette.flamingo },
+		SnacksPickerPrompt = { fg = P.flamingo },
 	}
 
 	-- -- TODO: replace this with a hardcoded style later on
-	-- if config.float.solid then
+	-- if C.float.solid then
 	-- 	hlgroups["SnacksPickerTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.mauve,
+	-- 		fg = P.crust,
+	-- 		bg = P.mauve,
 	-- 	}
 	-- 	hlgroups["SnacksPickerPreviewTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.green,
+	-- 		fg = P.crust,
+	-- 		bg = P.green,
 	-- 	}
 	-- 	hlgroups["SnacksPickerInputTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.red,
+	-- 		fg = P.crust,
+	-- 		bg = P.red,
 	-- 	}
 	-- 	hlgroups["SnacksPickerListTitle"] = {
-	-- 		fg = palette.crust,
-	-- 		bg = palette.lavender,
+	-- 		fg = P.crust,
+	-- 		bg = P.lavender,
 	-- 	}
 	-- end
 

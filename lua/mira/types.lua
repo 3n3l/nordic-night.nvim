@@ -2,7 +2,7 @@
 ---@field fg string|nil
 ---@field bg string|nil
 ---@field sp string|nil
----@field style string|nil|Highlight
+---@field style table|nil
 ---@field link string|nil
 
 ---@alias Highlights table<string,Highlight>

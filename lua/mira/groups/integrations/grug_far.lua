@@ -2,9 +2,7 @@ local M = {}
 
 M.url = "https://github.com/MagicDuck/grug-far.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		GrugFarResultsMatch = { link = "IncSearch" },
 	}

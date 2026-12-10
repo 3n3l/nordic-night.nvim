@@ -2,26 +2,24 @@ local M = {}
 
 M.url = "https://github.com/nvim-neotest/neotest"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		NeotestPassed = { fg = palette.green },
-		NeotestFailed = { fg = palette.red },
-		NeotestRunning = { fg = palette.yellow },
-		NeotestSkipped = { fg = palette.blue },
-		NeotestTest = { fg = palette.text },
-		NeotestNamespace = { fg = palette.mauve },
+		NeotestPassed = { fg = P.green },
+		NeotestFailed = { fg = P.red },
+		NeotestRunning = { fg = P.yellow },
+		NeotestSkipped = { fg = P.blue },
+		NeotestTest = { fg = P.text },
+		NeotestNamespace = { fg = P.mauve },
 		NeotestFocused = { style = { "bold", "underline" } },
-		NeotestFile = { fg = palette.blue },
-		NeotestDir = { fg = palette.blue },
-		NeotestIndent = { fg = palette.overlay1 },
-		NeotestExpandMarker = { fg = palette.overlay1 },
-		NeotestAdapterName = { fg = palette.maroon },
-		NeotestWinSelect = { fg = palette.blue, style = { "bold" } },
-		NeotestMarked = { fg = palette.peach, style = { "bold" } },
-		NeotestTarget = { fg = palette.red },
-		NeotestUnknown = { fg = palette.text },
+		NeotestFile = { fg = P.blue },
+		NeotestDir = { fg = P.blue },
+		NeotestIndent = { fg = P.overlay1 },
+		NeotestExpandMarker = { fg = P.overlay1 },
+		NeotestAdapterName = { fg = P.maroon },
+		NeotestWinSelect = { fg = P.blue, style = { "bold" } },
+		NeotestMarked = { fg = P.peach, style = { "bold" } },
+		NeotestTarget = { fg = P.red },
+		NeotestUnknown = { fg = P.text },
 	}
 end
 

@@ -2,20 +2,18 @@ local M = {}
 
 M.url = "https://github.com/stevearc/overseer.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		OverseerPENDING = { fg = palette.grey },
-		OverseerRUNNING = { fg = palette.yellow },
-		OverseerSUCCESS = { fg = palette.green },
-		OverseerCANCELED = { fg = palette.overlay2 },
-		OverseerFAILURE = { fg = palette.red },
-		OverseerTask = { fg = palette.blue },
-		OverseerTaskBorder = { fg = palette.sky },
-		OverseerOutput = { fg = palette.text },
-		OverseerComponent = { fg = palette.yellow },
-		OverseerField = { fg = palette.green },
+		OverseerPENDING = { fg = P.grey },
+		OverseerRUNNING = { fg = P.yellow },
+		OverseerSUCCESS = { fg = P.green },
+		OverseerCANCELED = { fg = P.overlay2 },
+		OverseerFAILURE = { fg = P.red },
+		OverseerTask = { fg = P.blue },
+		OverseerTaskBorder = { fg = P.sky },
+		OverseerOutput = { fg = P.text },
+		OverseerComponent = { fg = P.yellow },
+		OverseerField = { fg = P.green },
 	}
 end
 

@@ -2,40 +2,38 @@ local M = {}
 
 M.url = "https://github.com/mason-org/mason.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
-	local bg = config.transparent and palette.none or palette.lavender
-	local fg = config.transparent and palette.lavender or palette.base
+function M.get()
+	local bg = C.transparent and P.none or P.lavender
+	local fg = C.transparent and P.lavender or P.base
 
-	local secondary_bg = config.transparent and palette.none or palette.blue
-	local secondary_fg = config.transparent and palette.blue or palette.base
+	local secondary_bg = C.transparent and P.none or P.blue
+	local secondary_fg = C.transparent and P.blue or P.base
 
-	local muted_bg = config.transparent and palette.none or palette.overlay0
-	local muted_fg = config.transparent and palette.overlay0 or palette.base
+	local muted_bg = C.transparent and P.none or P.overlay0
+	local muted_fg = C.transparent and P.overlay0 or P.base
 
 	return {
 		MasonHeader = { fg = fg, bg = bg, style = { "bold" } },
 		MasonHeaderSecondary = { fg = secondary_fg, bg = secondary_bg, style = { "bold" } },
 
-		MasonHighlight = { fg = palette.green },
+		MasonHighlight = { fg = P.green },
 		MasonHighlightBlock = {
-			bg = config.transparent and palette.none or palette.green,
-			fg = config.transparent and palette.green or palette.base,
+			bg = C.transparent and P.none or P.green,
+			fg = C.transparent and P.green or P.base,
 		},
 		MasonHighlightBlockBold = { bg = secondary_bg, fg = secondary_fg, bold = true },
 
-		MasonHighlightSecondary = { fg = palette.mauve },
+		MasonHighlightSecondary = { fg = P.mauve },
 		MasonHighlightBlockSecondary = { fg = secondary_fg, bg = secondary_bg },
 		MasonHighlightBlockBoldSecondary = { fg = fg, bg = bg, bold = true },
 
-		MasonMuted = { fg = palette.overlay0 },
+		MasonMuted = { fg = P.overlay0 },
 		MasonMutedBlock = { bg = muted_bg, fg = muted_fg },
-		MasonMutedBlockBold = { bg = palette.yellow, fg = palette.base, bold = true },
+		MasonMutedBlockBold = { bg = P.yellow, fg = P.base, bold = true },
 
-		MasonError = { fg = palette.red },
+		MasonError = { fg = P.red },
 
-		MasonHeading = { fg = palette.lavender, bold = true },
+		MasonHeading = { fg = P.lavender, bold = true },
 	}
 end
 

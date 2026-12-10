@@ -2,23 +2,21 @@ local M = {}
 
 M.url = "https://github.com/nvim-treesitter/nvim-treesitter-context"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		TreesitterContext = {
-			fg = palette.text,
-			bg = config.transparent and palette.none or palette.mantle,
+			fg = P.text,
+			bg = C.transparent and P.none or P.mantle,
 		},
 		TreesitterContextBottom = {
-			sp = config.transparent and palette.dim or palette.surface0,
+			sp = C.transparent and P.dim or P.surface0,
 			style = { "underline" },
 		},
-		TreesitterContextLineNumber = config.transparent and {
-			fg = palette.rosewater,
+		TreesitterContextLineNumber = C.transparent and {
+			fg = P.rosewater,
 		} or {
-			fg = palette.surface1,
-			bg = palette.mantle,
+			fg = P.surface1,
+			bg = P.mantle,
 		},
 	}
 end

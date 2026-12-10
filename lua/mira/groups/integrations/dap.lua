@@ -2,15 +2,13 @@ local M = {}
 
 M.url = "https://github.com/mfussenegger/nvim-dap"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		DapBreakpoint = { fg = palette.red },
-		DapBreakpointCondition = { fg = palette.yellow },
-		DapBreakpointRejected = { fg = palette.mauve },
-		DapLogPoint = { fg = palette.sky },
-		DapStopped = { fg = palette.maroon },
+		DapBreakpoint = { fg = P.red },
+		DapBreakpointCondition = { fg = P.yellow },
+		DapBreakpointRejected = { fg = P.mauve },
+		DapLogPoint = { fg = P.sky },
+		DapStopped = { fg = P.maroon },
 	}
 end
 

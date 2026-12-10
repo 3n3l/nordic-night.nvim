@@ -2,11 +2,9 @@ local M = {}
 
 M.url = "https://github.com/nvim-zh/colorful-winsep.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get(C, P)
 	return {
-		ColorfulWinSep = { fg = palette.red, bg = config.transparent and palette.none or palette.base },
+		ColorfulWinSep = { fg = P.red, bg = C.transparent and P.none or P.base },
 		NvimSeparator = { link = "ColorfulWinSep" },
 	}
 end

@@ -2,13 +2,11 @@ local M = {}
 
 M.url = "https://github.com/mhinz/vim-signify"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		SignifySignAdd = { fg = palette.green },
-		SignifySignChange = { fg = palette.yellow },
-		SignifySignDelete = { fg = palette.red },
+		SignifySignAdd = { fg = P.green },
+		SignifySignChange = { fg = P.yellow },
+		SignifySignDelete = { fg = P.red },
 	}
 end
 

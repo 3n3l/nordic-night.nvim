@@ -2,20 +2,18 @@ local M = {}
 
 M.url = "https://github.com/ggandor/leap.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
 		LeapMatch = {
-			fg = config.transparent and palette.pink or U.vary_color({ light = "#222222" }, U.brighten(palette.green, 0.3)),
-			style = { "underline", "nocombine", config.transparent and "bold" or nil },
+			fg = C.transparent and P.pink or U.vary_color({ light = "#222222" }, U.brighten(P.green, 0.3)),
+			style = { "underline", "nocombine", C.transparent and "bold" or nil },
 		},
 		LeapLabel = {
-			fg = config.transparent and palette.green or U.vary_color({ light = "#222222" }, palette.base),
-			bg = config.transparent and palette.none or U.vary_color({ light = U.brighten(palette.red, 0.4) }, U.brighten(palette.green, 0.3)),
-			style = { "nocombine", config.transparent and "bold" or nil },
+			fg = C.transparent and P.green or U.vary_color({ light = "#222222" }, P.base),
+			bg = C.transparent and P.none or U.vary_color({ light = U.brighten(P.red, 0.4) }, U.brighten(P.green, 0.3)),
+			style = { "nocombine", C.transparent and "bold" or nil },
 		},
-		LeapBackdrop = { fg = config.transparent and palette.overlay0 or palette.none },
+		LeapBackdrop = { fg = C.transparent and P.overlay0 or P.none },
 	}
 end
 

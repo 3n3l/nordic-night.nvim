@@ -2,12 +2,10 @@ local M = {}
 
 M.url = "https://github.com/ThePrimeagen/harpoon"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		HarpoonWindow = { fg = palette.text, bg = config.transparent and palette.none or palette.base },
-		HarpoonBorder = { fg = palette.blue },
+		HarpoonWindow = { fg = P.text, bg = C.transparent and P.none or P.base },
+		HarpoonBorder = { fg = P.blue },
 	}
 end
 

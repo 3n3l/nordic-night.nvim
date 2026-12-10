@@ -2,17 +2,15 @@ local M = {}
 
 M.url = "https://github.com/HiPhish/nvim-ts-rainbow"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		rainbowcol1 = { fg = palette.red },
-		rainbowcol2 = { fg = palette.teal },
-		rainbowcol3 = { fg = palette.yellow },
-		rainbowcol4 = { fg = palette.blue },
-		rainbowcol5 = { fg = palette.pink },
-		rainbowcol6 = { fg = palette.flamingo },
-		rainbowcol7 = { fg = palette.green },
+		rainbowcol1 = { fg = P.red },
+		rainbowcol2 = { fg = P.teal },
+		rainbowcol3 = { fg = P.yellow },
+		rainbowcol4 = { fg = P.blue },
+		rainbowcol5 = { fg = P.pink },
+		rainbowcol6 = { fg = P.flamingo },
+		rainbowcol7 = { fg = P.green },
 	}
 end
 

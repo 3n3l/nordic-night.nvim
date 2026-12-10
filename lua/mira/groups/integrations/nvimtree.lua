@@ -2,29 +2,27 @@ local M = {}
 
 M.url = "https://github.com/nvim-tree/nvim-tree.lua"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		NvimTreeFolderName = { fg = palette.blue },
-		NvimTreeFolderIcon = { fg = palette.blue },
-		NvimTreeNormal = { fg = palette.text, bg = config.transparent and palette.none or palette.mantle },
-		NvimTreeOpenedFolderName = { fg = palette.blue },
-		NvimTreeEmptyFolderName = { fg = palette.blue },
-		NvimTreeIndentMarker = { fg = palette.overlay0 },
+		NvimTreeFolderName = { fg = P.blue },
+		NvimTreeFolderIcon = { fg = P.blue },
+		NvimTreeNormal = { fg = P.text, bg = C.transparent and P.none or P.mantle },
+		NvimTreeOpenedFolderName = { fg = P.blue },
+		NvimTreeEmptyFolderName = { fg = P.blue },
+		NvimTreeIndentMarker = { fg = P.overlay0 },
 		NvimTreeWinSeparator = {
-			fg = config.transparent and palette.surface1 or palette.base,
-			bg = config.transparent and palette.none or palette.base,
+			fg = C.transparent and P.surface1 or P.base,
+			bg = C.transparent and P.none or P.base,
 		},
-		NvimTreeRootFolder = { fg = palette.lavender, style = { "bold" } },
-		NvimTreeSymlink = { fg = palette.pink },
-		NvimTreeStatuslineNc = { fg = palette.mantle, bg = palette.mantle },
-		NvimTreeGitDirty = { fg = palette.yellow },
-		NvimTreeGitNew = { fg = palette.blue },
-		NvimTreeGitDeleted = { fg = palette.red },
-		NvimTreeSpecialFile = { fg = palette.flamingo },
-		NvimTreeImageFile = { fg = palette.text },
-		NvimTreeOpenedFile = { fg = palette.pink },
+		NvimTreeRootFolder = { fg = P.lavender, style = { "bold" } },
+		NvimTreeSymlink = { fg = P.pink },
+		NvimTreeStatuslineNc = { fg = P.mantle, bg = P.mantle },
+		NvimTreeGitDirty = { fg = P.yellow },
+		NvimTreeGitNew = { fg = P.blue },
+		NvimTreeGitDeleted = { fg = P.red },
+		NvimTreeSpecialFile = { fg = P.flamingo },
+		NvimTreeImageFile = { fg = P.text },
+		NvimTreeOpenedFile = { fg = P.pink },
 	}
 end
 

@@ -2,12 +2,10 @@ local M = {}
 
 M.url = "https://github.com/stevearc/aerial.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
+function M.get()
 	return {
-		AerialLine = { fg = palette.yellow, bg = palette.none },
-		AerialGuide = { fg = palette.overlay2 },
+		AerialLine = { fg = P.yellow, bg = P.none },
+		AerialGuide = { fg = P.overlay2 },
 		AerialBooleanIcon = { link = "@boolean" },
 		AerialClassIcon = { link = "@type" },
 		AerialConstantIcon = { link = "@constant" },

@@ -2,25 +2,23 @@ local M = {}
 
 M.url = "https://github.com/comfysage/artio.nvim"
 
----@param config Config
----@param palette Palette
-function M.get(config, palette)
-	local transparent = config.transparent
+function M.get()
+	local transparent = C.transparent
 
 	return {
 		ArtioNormal = {
-			fg = palette.text,
-			bg = transparent and "NONE" or palette.mantle,
+			fg = P.text,
+			bg = transparent and "NONE" or P.mantle,
 		},
 		ArtioSel = {
-			fg = palette.flamingo,
-			bg = palette.surface0,
+			fg = P.flamingo,
+			bg = P.surface0,
 			style = { "bold" },
 		},
-		ArtioMatch = { fg = palette.blue },
-		ArtioPointer = { fg = palette.flamingo },
-		ArtioPrompt = { fg = palette.blue },
-		ArtioMark = { fg = palette.yellow },
+		ArtioMatch = { fg = P.blue },
+		ArtioPointer = { fg = P.flamingo },
+		ArtioPrompt = { fg = P.blue },
+		ArtioMark = { fg = P.yellow },
 		ArtioMarkLine = { link = "Visual" },
 	}
 end
