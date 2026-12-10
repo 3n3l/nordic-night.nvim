@@ -105,6 +105,11 @@ function M.setup()
 	-- the user might have defined own highlights, overwrite with them:
 	C.on_highlights(theme, P)
 
+	-- Special case: set terminal colors from provided highlights:
+	for k, v in pairs(require("mira.groups.terminal").get()) do
+		vim.cmd(string.format('let g:%s = "%s"', k, v))
+	end
+
 	return theme
 end
 

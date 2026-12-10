@@ -50,3 +50,4 @@
 ---@field mantle string
 ---@field crust string
 ---@field none string
+---@field terminal table
