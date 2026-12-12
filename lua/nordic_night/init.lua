@@ -2,15 +2,15 @@ local M = {}
 
 ---@param opts Config
 function M.setup(opts)
-	require("mira.config").setup(opts)
+	require("nordic_night.config").setup(opts)
 end
 
----@param style? "mira_light"|"mira_dark"|"mira_placeholder"
+---@param style? "nordic_night_light"|"nordic_night_lighter"|"nordic_night_dark"|"nordic_night_darker"
 function M.load(style)
 	-- Global values used by all following operations
-	OPTS = require("mira.config").get(style)
-	CLRS = require("mira.colors").get()
-	UTIL = require("mira.utils.colors")
+	OPTS = require("nordic_night.config").get(style)
+	CLRS = require("nordic_night.colors").get()
+	UTIL = require("nordic_night.utils.colors")
 
 	-- Reset highlight groups, set the name of the colorscheme
 	if vim.g.colors_name then vim.cmd("hi clear") end
@@ -18,7 +18,7 @@ function M.load(style)
 	vim.g.colors_name = OPTS.style
 
 	-- Load all highlight groups
-	local groups = require("mira.groups").setup()
+	local groups = require("nordic_night.groups").setup()
 	for name, group in pairs(groups) do
 		if group.style then
 			for _, style in ipairs(group.style) do

@@ -1,28 +1,28 @@
-# Mira Themes
-TODO: add images here
+# Nordic Night Themes
+Darker, higher-contrast themes using the lovely [Nord color palette](https://nordtheme.com), Neovim port of the [Nordic Night Themes](https://codeberg.org/ashton314/nordic_night) for GNU Emacs.
 
 ## Installation
 
 [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
-{ "3n3l/mira.nvim", priority = 1000 }
+{ "3n3l/nordic_night.nvim", priority = 1000 }
 ```
 
 [packer.nvim](https://github.com/wbthomason/packer.nvim)
 
 ```lua
-use({ "3n3l/mira.nvim" })
+use({ "3n3l/nordic_night.nvim" })
 ```
 
 ## Customization
 ```lua
-require("mira").setup({
-	-- This theme comes in two styles `mira_dark` and `mira_light`, the style
+require("nordic_night").setup({
+	-- This theme comes in two styles `nordic_night_dark` and `nordic_night_light`, the style
 	-- will be set automatically with `set background = light|dark`.
 	background = {
-		light = "mira_light",
-		dark = "mira_dark",
+		light = "nordic_night_light",
+		dark = "nordic_night_dark",
 	},
 
 	transparent = false, -- Transparent background (as supported by the terminal)
@@ -70,16 +70,16 @@ require("mira").setup({
 	--- Refer to `lua/colors/...` for examples.
 	custom_colors = {
 		all = {},
-		mira_light = {},
-		mira_dark = {},
+		nordic_night_light = {},
+		nordic_night_dark = {},
 	},
 
 	--- You can override specific highlights to use other groups or a hex color.
 	--- Refer to `lua/groups/...` for examples.
 	custom_highlights = {
 		all = {},
-		mira_light = {},
-		mira_dark = {},
+		nordic_night_light = {},
+		nordic_night_dark = {},
 	},
 })
 ```
@@ -90,7 +90,7 @@ require("lualine").setup({
 	-- ...
 	opts = {
 		-- ...
-		theme = "mira",
+		theme = "nordic_night",
 		-- ...
 	},
 	--- ...

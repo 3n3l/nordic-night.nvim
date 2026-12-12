@@ -1,4 +1,4 @@
-local hsluv = require("mira.utils.hsluv")
+local hsluv = require("nordic_night.utils.hsluv")
 
 local M = {}
 

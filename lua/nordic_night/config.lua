@@ -3,11 +3,11 @@ local M = {}
 ---@class Config
 ---@field style? string
 local defaults = {
-	-- This theme comes in two styles `mira_dark` and `mira_light`, the style
+	-- This theme comes in two styles `nordic_night_dark` and `nordic_night_light`, the style
 	-- will be set automatically with `set background = light|dark`.
 	background = {
-		light = "mira_light",
-		dark = "mira_dark",
+		light = "nordic_night_light",
+		dark = "nordic_night_dark",
 	},
 
 	transparent = false, -- Transparent background (as supported by the terminal)
@@ -55,16 +55,16 @@ local defaults = {
 	--- Refer to `lua/colors/...` for examples.
 	custom_colors = {
 		all = {},
-		mira_light = {},
-		mira_dark = {},
+		nordic_night_light = {},
+		nordic_night_dark = {},
 	},
 
 	--- You can override specific highlights to use other groups or a hex color.
 	--- Refer to `lua/groups/...` for examples.
 	custom_highlights = {
 		all = {},
-		mira_light = {},
-		mira_dark = {},
+		nordic_night_light = {},
+		nordic_night_dark = {},
 	},
 }
 
@@ -83,7 +83,7 @@ function M.get(style)
 	-- Letting the color scheme change with `set background=light|dark` requires
 	-- us to set and store the current color scheme and background options
 	local curr_bg = vim.o.background
-	local next_bg = M.options.style == "mira_light" and "light" or "dark"
+	local next_bg = M.options.style == "nordic_night_light" and "light" or "dark"
 	if curr_bg ~= next_bg then
 		if vim.g.colors_name == M.options.style then
 			-- Background has changed, set the style accordingly

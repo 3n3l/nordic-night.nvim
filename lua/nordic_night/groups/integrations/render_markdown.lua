@@ -19,7 +19,7 @@ function M.get()
 		RenderMarkdownError = { fg = CLRS.red },
 	}
 
-	local syntax = require("mira.groups.syntax").get()
+	local syntax = require("nordic_night.groups.syntax").get()
 	local darkening_percentage = OPTS.transparent and UTIL.vary_color({ light = 0.15 }, 0.28) or 0.095
 
 	for i = 1, 6 do

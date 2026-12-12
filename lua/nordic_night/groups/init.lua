@@ -91,10 +91,10 @@ function M.setup()
 		return ok and result or {}
 	end
 
-	hls = vim.tbl_deep_extend("force", hls, load_highlights("mira.groups.editor"), load_highlights("mira.groups.lsp"))
-	hls = vim.tbl_deep_extend("force", hls, load_highlights("mira.groups.treesitter"), load_highlights("mira.groups.syntax"))
+	hls = vim.tbl_deep_extend("force", hls, load_highlights("nordic_night.groups.editor"), load_highlights("nordic_night.groups.lsp"))
+	hls = vim.tbl_deep_extend("force", hls, load_highlights("nordic_night.groups.treesitter"), load_highlights("nordic_night.groups.syntax"))
 
-	local path = "mira.groups.integrations."
+	local path = "nordic_night.groups.integrations."
 	if package.loaded.lazy then
 		-- we can use lazy.nvim to automatically load installed plugins
 		local plugins = require("lazy.core.config").plugins
@@ -114,7 +114,7 @@ function M.setup()
 	hls = vim.tbl_deep_extend("keep", OPTS.custom_highlights.all or {}, OPTS.custom_highlights[OPTS.style] or {}, hls or {})
 
 	-- special case: set terminal colors from provided highlights:
-	for k, v in pairs(require("mira.groups.terminal").get()) do
+	for k, v in pairs(require("nordic_night.groups.terminal").get()) do
 		vim.cmd(string.format('let g:%s = "%s"', k, v))
 	end
 

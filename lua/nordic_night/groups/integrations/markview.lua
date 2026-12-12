@@ -33,7 +33,7 @@ function M.get()
 		[7] = CLRS.mauve,
 	}
 
-	local syntax = require("mira.groups.syntax").get()
+	local syntax = require("nordic_night.groups.syntax").get()
 
 	for i = 0, 7 do
 		local color = rainbow[i] or syntax["rainbow" .. i].fg
