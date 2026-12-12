@@ -27,7 +27,6 @@ require("mira").setup({
 
 	transparent = false, -- Transparent background (as supported by the terminal)
 	dim_inactive = false, -- "non-current" windows are dimmed
-	hide_inactive_statusline = false, -- Hide statuslines on inactive windows. Works with the standard **StatusLine**, **LuaLine** and **mini.statusline**
 
 	styles = {
 		-- Style to be applied to different syntax groups
