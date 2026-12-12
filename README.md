@@ -84,6 +84,19 @@ require("mira").setup({
 	},
 })
 ```
+## Extras
+### [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
+```Lua
+require("lualine").setup({
+	-- ...
+	opts = {
+		-- ...
+		theme = "mira",
+		-- ...
+	},
+	--- ...
+})
+```
 
 ## Thanks
 - [modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim/tree/master) and [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) for the initial project structure
