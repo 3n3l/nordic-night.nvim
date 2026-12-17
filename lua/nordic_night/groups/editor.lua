@@ -20,7 +20,7 @@ M.get = function()
 		SignColumnSB = { bg = CLRS.crust, fg = CLRS.surface1 }, -- column where |signs| are displayed
 		Substitute = { bg = CLRS.surface1, fg = CLRS.red }, -- |:substitute| replacement text highlighting
 		LineNr = { fg = CLRS.surface1 }, -- Line number for ":number" and ":#" commands, and when 'number' or 'relativenumber' option is set.
-		CursorLineNr = { fg = CLRS.lavender }, -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line. highlights the number in numberline.
+		CursorLineNr = { fg = CLRS.mauve }, -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line. highlights the number in numberline.
 		MatchParen = { fg = CLRS.peach, bg = UTIL.blend(CLRS.surface1, CLRS.base, 0.7), style = { "bold" } }, -- The character under the cursor or just before it, if it is a paired bracket, and its match. |pi_paren.txt|
 		ModeMsg = { fg = CLRS.text, style = { "bold" } }, -- 'showmode' message (e.g., "-- INSERT -- ")
 		-- MsgArea = { fg = P.text }, -- Area for messages and cmdline, don't set this highlight because of https://github.com/neovim/neovim/issues/17832

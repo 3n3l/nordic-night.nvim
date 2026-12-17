@@ -2,16 +2,18 @@ local M = {}
 
 M.get = function()
 	local colors = {
-		["@variable"] = { fg = CLRS.text, style = OPTS.styles.variables or {} }, -- Any variable name that does not have another highlight.
-		["@variable.builtin"] = { fg = CLRS.red, style = OPTS.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
-		["@variable.parameter"] = { fg = CLRS.maroon, style = OPTS.styles.variables or {} }, -- For parameters of a function.
-		["@variable.member"] = { fg = CLRS.lavender }, -- For fields.
+		["@variable"] = { link = "Variable" }, -- Any variable name that does not have another highlight.
+		["@variable.builtin"] = { fg = CLRS.mauve, style = OPTS.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
+		["@variable.parameter"] = { fg = CLRS.text, style = OPTS.styles.variables or {} }, -- For parameters of a function.
+		["@variable.member"] = { link = "Variable" }, -- For fields.
+		["@variable.definition"] = { fg = CLRS.sky }, -- NOTE: custom highlights defined in .scm
+		["@variable.member.definition"] = { fg = CLRS.sky }, -- NOTE: custom highlights defined in .scm
 
 		["@constant"] = { link = "Constant" }, -- For constants
-		["@constant.builtin"] = { fg = CLRS.peach, style = OPTS.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
+		["@constant.builtin"] = { fg = CLRS.sapphire, style = OPTS.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
 		["@constant.macro"] = { link = "Macro" }, -- For constants that are defined by macros: NULL in P.
 
-		["@module"] = { fg = CLRS.yellow, style = OPTS.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
+		["@module"] = { fg = CLRS.text, style = OPTS.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
 		["@label"] = { link = "Label" }, -- For labels: label: in C and :label: in Lua.
 
 		-- Literals
@@ -33,23 +35,23 @@ M.get = function()
 		["@number.float"] = { link = "Float" }, -- For floats.
 
 		-- Types
-		["@type"] = { link = "Type" }, -- For types.
-		["@type.builtin"] = { fg = CLRS.mauve, style = OPTS.styles.types or {} }, -- For builtin types.
-		["@type.definition"] = { link = "Type" }, -- type definitions (e.g. `typedef` in C)
+		["@type"] = { link = "Variable" }, -- For types.
+		["@type.builtin"] = { fg = CLRS.sapphire, style = OPTS.styles.types or {} }, -- For builtin types.
+		["@type.definition"] = {fg = CLRS.green }, -- type definitions (e.g. `typedef` in C)
 
-		["@attribute"] = { link = "Constant" }, -- attribute annotations (e.g. Python decorators)
-		["@property"] = { fg = CLRS.lavender, style = OPTS.styles.properties or {} }, -- For fields, like accessing `bar` property on `foo.bar`. Overriden later for data languages and CSS.
+		["@attribute"] = { link = "Type" }, -- attribute annotations (e.g. Python decorators)
+		["@property"] = { fg = CLRS.sky, style = OPTS.styles.properties or {} }, -- For fields, like accessing `bar` property on `foo.bar`. Overriden later for data languages and CSS.
 
 		-- Functions
 		["@function"] = { link = "Function" }, -- For function (calls and definitions).
-		["@function.builtin"] = { fg = CLRS.peach, style = OPTS.styles.functions or {} }, -- For builtin functions: table.insert in Lua.
-		["@function.call"] = { link = "Function" }, -- function calls
-		["@function.macro"] = { fg = CLRS.pink, style = OPTS.styles.functions or {} }, -- For macro defined functions (calls and definitions): each macro_rules in Rust.
+		["@function.builtin"] = { fg = CLRS.sapphire, style = OPTS.styles.functions.definition or {} }, -- For builtin functions: table.insert in Lua.
+		["@function.call"] = { fg = CLRS.text, style = OPTS.styles.functions.call or {} }, -- function calls
+		["@function.macro"] = { fg = CLRS.sapphire, style = OPTS.styles.functions.definition or {} }, -- For macro defined functions (calls and definitions): each macro_rules in Rust.
 
 		["@function.method"] = { link = "Function" }, -- For method definitions.
-		["@function.method.call"] = { link = "Function" }, -- For method calls.
+		["@function.method.call"] = { fg = CLRS.text, style = OPTS.styles.misc or {} }, -- For method calls.
 
-		["@constructor"] = { fg = CLRS.yellow }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
+		["@constructor"] = { fg = CLRS.text, style = OPTS.styles.functions.definition or {} }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
 		["@operator"] = { link = "Operator" }, -- For any operator: +, but also -> and * in P.
 
 		-- Keywords
@@ -173,7 +175,7 @@ M.get = function()
 		["@constructor.lua"] = { link = "@punctuation.bracket" }, -- For constructor calls and definitions: = { } in Lua.
 
 		-- Python
-		["@constructor.python"] = { fg = CLRS.sky }, -- __init__(), __new__().
+		["@constructor.python"] = { link = "@constructor" }, -- __init__(), __new__().
 
 		-- YAML
 		["@label.yaml"] = { fg = CLRS.yellow }, -- Anchor and alias names.
@@ -203,73 +205,73 @@ M.get = function()
 		zshKSHFunction = { link = "Function" },
 	}
 
-	-- Legacy highlights
-	colors["@parameter"] = colors["@variable.parameter"]
-	colors["@field"] = colors["@variable.member"]
-	colors["@namespace"] = colors["@module"]
-	colors["@float"] = colors["@number.float"]
-	colors["@symbol"] = colors["@string.special.symbol"]
-	colors["@string.regex"] = colors["@string.regexp"]
-
-	colors["@text"] = colors["@markup"]
-	colors["@text.strong"] = colors["@markup.strong"]
-	colors["@text.emphasis"] = colors["@markup.italic"]
-	colors["@text.underline"] = colors["@markup.underline"]
-	colors["@text.strike"] = colors["@markup.strikethrough"]
-	colors["@text.uri"] = colors["@markup.link.url"]
-	colors["@text.math"] = colors["@markup.math"]
-	colors["@text.environment"] = colors["@markup.environment"]
-	colors["@text.environment.name"] = colors["@markup.environment.name"]
-
-	colors["@text.title"] = colors["@markup.heading"]
-	colors["@text.literal"] = colors["@markup.raw"]
-	colors["@text.reference"] = colors["@markup.link"]
-
-	colors["@text.todo.checked"] = colors["@markup.list.checked"]
-	colors["@text.todo.unchecked"] = colors["@markup.list.unchecked"]
-
-	colors["@comment.note"] = colors["@comment.hint"]
-
-	-- @text.todo is now for todo comments, not todo notes like in markdown
-	colors["@text.todo"] = colors["@comment.todo"]
-	colors["@text.warning"] = colors["@comment.warning"]
-	colors["@text.note"] = colors["@comment.note"]
-	colors["@text.danger"] = colors["@comment.error"]
-
-	-- @text.uri is now
-	-- > @markup.link.url in markup links
-	-- > @string.special.url outside of markup
-	colors["@text.uri"] = colors["@markup.link.uri"]
-
-	colors["@method"] = colors["@function.method"]
-	colors["@method.call"] = colors["@function.method.call"]
-
-	colors["@text.diff.add"] = colors["@diff.plus"]
-	colors["@text.diff.delete"] = colors["@diff.minus"]
-
-	colors["@type.qualifier"] = colors["@keyword.modifier"]
-	colors["@keyword.storage"] = colors["@keyword.modifier"]
-	colors["@define"] = colors["@keyword.directive.define"]
-	colors["@preproc"] = colors["@keyword.directive"]
-	colors["@storageclass"] = colors["@keyword.storage"]
-	colors["@conditional"] = colors["@keyword.conditional"]
-	colors["@exception"] = colors["@keyword.exception"]
-	colors["@include"] = colors["@keyword.import"]
-	colors["@repeat"] = colors["@keyword.repeat"]
-
-	colors["@symbol.ruby"] = colors["@string.special.symbol.ruby"]
-
-	colors["@variable.member.yaml"] = colors["@field.yaml"]
-
-	colors["@text.title.1.markdown"] = colors["@markup.heading.1.markdown"]
-	colors["@text.title.2.markdown"] = colors["@markup.heading.2.markdown"]
-	colors["@text.title.3.markdown"] = colors["@markup.heading.3.markdown"]
-	colors["@text.title.4.markdown"] = colors["@markup.heading.4.markdown"]
-	colors["@text.title.5.markdown"] = colors["@markup.heading.5.markdown"]
-	colors["@text.title.6.markdown"] = colors["@markup.heading.6.markdown"]
-
-	colors["@method.php"] = colors["@function.method.php"]
-	colors["@method.call.php"] = colors["@function.method.call.php"]
+	-- -- Legacy highlights
+	-- colors["@parameter"] = colors["@variable.parameter"]
+	-- colors["@field"] = colors["@variable.member"]
+	-- colors["@namespace"] = colors["@module"]
+	-- colors["@float"] = colors["@number.float"]
+	-- colors["@symbol"] = colors["@string.special.symbol"]
+	-- colors["@string.regex"] = colors["@string.regexp"]
+	--
+	-- colors["@text"] = colors["@markup"]
+	-- colors["@text.strong"] = colors["@markup.strong"]
+	-- colors["@text.emphasis"] = colors["@markup.italic"]
+	-- colors["@text.underline"] = colors["@markup.underline"]
+	-- colors["@text.strike"] = colors["@markup.strikethrough"]
+	-- colors["@text.uri"] = colors["@markup.link.url"]
+	-- colors["@text.math"] = colors["@markup.math"]
+	-- colors["@text.environment"] = colors["@markup.environment"]
+	-- colors["@text.environment.name"] = colors["@markup.environment.name"]
+	--
+	-- colors["@text.title"] = colors["@markup.heading"]
+	-- colors["@text.literal"] = colors["@markup.raw"]
+	-- colors["@text.reference"] = colors["@markup.link"]
+	--
+	-- colors["@text.todo.checked"] = colors["@markup.list.checked"]
+	-- colors["@text.todo.unchecked"] = colors["@markup.list.unchecked"]
+	--
+	-- colors["@comment.note"] = colors["@comment.hint"]
+	--
+	-- -- @text.todo is now for todo comments, not todo notes like in markdown
+	-- colors["@text.todo"] = colors["@comment.todo"]
+	-- colors["@text.warning"] = colors["@comment.warning"]
+	-- colors["@text.note"] = colors["@comment.note"]
+	-- colors["@text.danger"] = colors["@comment.error"]
+	--
+	-- -- @text.uri is now
+	-- -- > @markup.link.url in markup links
+	-- -- > @string.special.url outside of markup
+	-- colors["@text.uri"] = colors["@markup.link.uri"]
+	--
+	-- colors["@method"] = colors["@function.method"]
+	-- colors["@method.call"] = colors["@function.method.call"]
+	--
+	-- colors["@text.diff.add"] = colors["@diff.plus"]
+	-- colors["@text.diff.delete"] = colors["@diff.minus"]
+	--
+	-- colors["@type.qualifier"] = colors["@keyword.modifier"]
+	-- colors["@keyword.storage"] = colors["@keyword.modifier"]
+	-- colors["@define"] = colors["@keyword.directive.define"]
+	-- colors["@preproc"] = colors["@keyword.directive"]
+	-- colors["@storageclass"] = colors["@keyword.storage"]
+	-- colors["@conditional"] = colors["@keyword.conditional"]
+	-- colors["@exception"] = colors["@keyword.exception"]
+	-- colors["@include"] = colors["@keyword.import"]
+	-- colors["@repeat"] = colors["@keyword.repeat"]
+	--
+	-- colors["@symbol.ruby"] = colors["@string.special.symbol.ruby"]
+	--
+	-- colors["@variable.member.yaml"] = colors["@field.yaml"]
+	--
+	-- colors["@text.title.1.markdown"] = colors["@markup.heading.1.markdown"]
+	-- colors["@text.title.2.markdown"] = colors["@markup.heading.2.markdown"]
+	-- colors["@text.title.3.markdown"] = colors["@markup.heading.3.markdown"]
+	-- colors["@text.title.4.markdown"] = colors["@markup.heading.4.markdown"]
+	-- colors["@text.title.5.markdown"] = colors["@markup.heading.5.markdown"]
+	-- colors["@text.title.6.markdown"] = colors["@markup.heading.6.markdown"]
+	--
+	-- colors["@method.php"] = colors["@function.method.php"]
+	-- colors["@method.call.php"] = colors["@function.method.call.php"]
 
 	return colors
 end

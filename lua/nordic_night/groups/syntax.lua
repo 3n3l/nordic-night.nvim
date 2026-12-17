@@ -2,21 +2,21 @@ local M = {}
 
 M.get = function()
 	return {
-		Comment = { fg = CLRS.overlay2, style = OPTS.styles.comments }, -- just comments
+		Comment = { fg = CLRS.overlay1, style = OPTS.styles.comments }, -- just comments
 		SpecialComment = { link = "Special" }, -- special things inside a comment
-		Constant = { fg = CLRS.peach }, -- (preferred) any constant
+		Constant = { fg = CLRS.text }, -- (preferred) any constant
 		String = { fg = CLRS.green, style = OPTS.styles.strings or {} }, -- a string constant: "this is a string"
 		Character = { fg = CLRS.teal }, --  a character constant: 'c', '\n'
-		Number = { fg = CLRS.peach, style = OPTS.styles.numbers or {} }, --   a number constant: 234, 0xff
+		Number = { fg = CLRS.text, style = OPTS.styles.numbers or {} }, --   a number constant: 234, 0xff
 		Float = { link = "Number" }, --    a floating point constant: 2.3e10
 		Boolean = { fg = CLRS.peach, style = OPTS.styles.booleans or {} }, --  a boolean constant: TRUE, false
 		Identifier = { fg = CLRS.flamingo, style = OPTS.styles.variables or {} }, -- (preferred) any variable name
-		Function = { fg = CLRS.blue, style = OPTS.styles.functions or {} }, -- function name (also: methods for classes)
+		Function = { fg = CLRS.sky, style = OPTS.styles.functions.definition or {} }, -- function name (also: methods for classes)
 		Statement = { fg = CLRS.mauve }, -- (preferred) any statement
 		Conditional = { fg = CLRS.mauve, style = OPTS.styles.conditionals or {} }, --  if, then, else, endif, switch, etc.
 		Repeat = { fg = CLRS.mauve, style = OPTS.styles.loops or {} }, --   for, do, while, etc.
 		Label = { fg = CLRS.sapphire }, --    case, default, etc.
-		Operator = { fg = CLRS.sky, style = OPTS.styles.operators or {} }, -- "sizeof", "+", "*", etc.
+		Operator = { fg = CLRS.text, style = OPTS.styles.operators or {} }, -- "sizeof", "+", "*", etc.
 		Keyword = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, --  any other keyword
 		Exception = { fg = CLRS.mauve, style = OPTS.styles.keywords or {} }, --  try, catch, throw
 
@@ -29,11 +29,14 @@ M.get = function()
 		StorageClass = { fg = CLRS.yellow }, -- static, register, volatile, etc.
 		Structure = { fg = CLRS.yellow }, --  struct, union, enum, etc.
 		Special = { fg = CLRS.pink }, -- (preferred) any special symbol
-		Type = { fg = CLRS.yellow, style = OPTS.styles.types or {} }, -- (preferred) int, long, char, etc.
+		Variable = { fg = CLRS.text, style = OPTS.styles.variables or {} }, -- Any variable name that does not have another highlight.
+		Type = { fg = CLRS.green, style = OPTS.styles.types or {} }, -- (preferred) int, long, char, etc.
+		-- Type = { fg = CLRS.subtext1, style = OPTS.styles.types or {} }, -- (preferred) int, long, char, etc.
 		Typedef = { link = "Type" }, --  A typedef
 		SpecialChar = { link = "Special" }, -- special character in a constant
 		Tag = { fg = CLRS.lavender, style = { "bold" } }, -- you can use CTRL-] on this
 		Delimiter = { fg = CLRS.overlay2 }, -- character that needs attention
+		-- Delimiter = { fg = CLRS.overlay2 }, -- character that needs attention
 		Debug = { link = "Special" }, -- debugging statements
 
 		Underlined = { style = { "underline" } }, -- (preferred) text that stands out, HTML links

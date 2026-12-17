@@ -14,11 +14,11 @@ function M.get()
 		terminal_color_3 = CLRS.yellow,
 		terminal_color_11 = CLRS.yellow,
 
-		terminal_color_4 = CLRS.blue,
-		terminal_color_12 = CLRS.blue,
+		terminal_color_4 = CLRS.sapphire,
+		terminal_color_12 = CLRS.sapphire,
 
-		terminal_color_5 = CLRS.pink,
-		terminal_color_13 = CLRS.pink,
+		terminal_color_5 = CLRS.mauve,
+		terminal_color_13 = CLRS.mauve,
 
 		terminal_color_6 = CLRS.sky,
 		terminal_color_14 = CLRS.sky,

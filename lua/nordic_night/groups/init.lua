@@ -91,9 +91,18 @@ function M.setup()
 		return ok and result or {}
 	end
 
-	hls = vim.tbl_deep_extend("force", hls, load_highlights("nordic_night.groups.editor"), load_highlights("nordic_night.groups.lsp"))
-	hls = vim.tbl_deep_extend("force", hls, load_highlights("nordic_night.groups.treesitter"), load_highlights("nordic_night.groups.syntax"))
+	-- non-optional groups
+	hls = vim.tbl_deep_extend(
+		"force",
+		hls,
+		load_highlights("nordic_night.groups.editor"),
+		load_highlights("nordic_night.groups.lsp"),
+		load_highlights("nordic_night.groups.treesitter"),
+		load_highlights("nordic_night.groups.syntax"),
+		load_highlights("nordic_night.groups.semantic_tokens")
+	)
 
+	-- optional groups
 	local path = "nordic_night.groups.integrations."
 	if package.loaded.lazy then
 		-- we can use lazy.nvim to automatically load installed plugins
