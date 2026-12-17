@@ -12,6 +12,7 @@ M.plugins = {
 	["blink.pairs"] = "blink_pairs",
 	["buffon.nvim"] = "buffon",
 	["coc.nvim"] = "coc_nvim",
+	["coherent_colors.nvim"] = "coherent_colors",
 	["colorful-winsep.nvim"] = "colorful_winsep",
 	["copilot.vim"] = "copilot_vim",
 	["dashboard-nvim"] = "dashboard",

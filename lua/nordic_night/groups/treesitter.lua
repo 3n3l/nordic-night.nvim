@@ -6,8 +6,6 @@ M.get = function()
 		["@variable.builtin"] = { fg = CLRS.mauve, style = OPTS.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
 		["@variable.parameter"] = { fg = CLRS.text, style = OPTS.styles.variables or {} }, -- For parameters of a function.
 		["@variable.member"] = { link = "Variable" }, -- For fields.
-		["@variable.definition"] = { fg = CLRS.sky }, -- NOTE: custom highlights defined in .scm
-		["@variable.member.definition"] = { fg = CLRS.sky }, -- NOTE: custom highlights defined in .scm
 
 		["@constant"] = { link = "Constant" }, -- For constants
 		["@constant.builtin"] = { fg = CLRS.sapphire, style = OPTS.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
@@ -37,7 +35,6 @@ M.get = function()
 		-- Types
 		["@type"] = { link = "Variable" }, -- For types.
 		["@type.builtin"] = { fg = CLRS.sapphire, style = OPTS.styles.types or {} }, -- For builtin types.
-		["@type.definition"] = {fg = CLRS.green }, -- type definitions (e.g. `typedef` in C)
 
 		["@attribute"] = { link = "Type" }, -- attribute annotations (e.g. Python decorators)
 		["@property"] = { fg = CLRS.sky, style = OPTS.styles.properties or {} }, -- For fields, like accessing `bar` property on `foo.bar`. Overriden later for data languages and CSS.

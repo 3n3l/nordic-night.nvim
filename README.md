@@ -2,17 +2,14 @@
 Darker, higher-contrast themes using the lovely [Nord color palette](https://nordtheme.com), Neovim port of the [Nordic Night Themes](https://codeberg.org/ashton314/nordic_night) for GNU Emacs.
 
 ## Installation
-
-[lazy.nvim](https://github.com/folke/lazy.nvim)
-
-```lua
-{ "3n3l/nordic_night.nvim", priority = 1000 }
-```
-
-[packer.nvim](https://github.com/wbthomason/packer.nvim)
+Install with your favorite package manager, e.g. [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
-use({ "3n3l/nordic_night.nvim" })
+{	
+	"3n3l/nordic_night.nvim",
+	dependencies = { "3n3l/coherent_colors.nvim" },  -- no hard requirement, but recommended
+	priority = 1000
+}
 ```
 
 ## Customization
