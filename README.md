@@ -1,3 +1,6 @@
+<img width="1545" height="295" alt="nordic_night_logo" src="https://github.com/user-attachments/assets/f7495fde-4ac3-4438-861d-e37e7cfa036a" />
+
+
 # Nordic Night Themes
 Darker, higher-contrast themes using the lovely [Nord color palette](https://nordtheme.com), Neovim port of the [Nordic Night Themes](https://codeberg.org/ashton314/nordic_night) for GNU Emacs.
 
